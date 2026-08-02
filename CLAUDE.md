@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Git / GitHub運用
 
 - **コミットメッセージ・Pull Requestのタイトルと本文は、基本的に日本語で書く。** 例外はConventional Commitsの`type`プレフィックス（`feat:`/`fix:`/`docs:`等）のみで、標準表記として英語のまま使う。それ以外（説明文、PRタイトル、本文の各セクション）はすべて日本語にする。理由: `docs/`・このCLAUDE.mdを含め、リポジトリ内のドキュメントはすべて日本語で書かれており、PRだけ英語だと浮く。
-- コミット＋pushを一括で行う場合は `.claude/skills/commit-push/`、Draft PRの作成は `.claude/skills/create-pr/`、issueの作成とプロジェクトボード（projects/11）への登録は `.claude/skills/create-issue/` のスキルを使う。いずれもこの日本語方針に沿って書かれている。
+- コミット＋pushを一括で行う場合は `.claude/skills/commit-push/`、Draft PRの作成は `.claude/skills/create-pr/`、issueの作成とプロジェクトボード（projects/11）への登録は `.claude/skills/create-issue/`、PRマージ後の後片付け（main checkout・pull・作業ブランチ削除）は `.claude/skills/cleanup-branch/` のスキルを使う。いずれもこの日本語方針に沿って書かれている。
 - issue・PRのassigneeは常に `ippei-shimizu`（リポジトリオーナー本人）にする。
 
 ## 計画中のアーキテクチャ（`docs/mawakore-design-doc.md`より）
