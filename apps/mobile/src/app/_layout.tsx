@@ -31,6 +31,7 @@ export default function RootLayout() {
           {/* 撮影・投稿作成・課金案内は流れを断ち切らないようモーダルで重ねる。 */}
           <Stack.Screen name="capture" options={{ presentation: 'modal' }} />
           <Stack.Screen name="post/new" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="shelf-settings" options={{ presentation: 'modal' }} />
           <Stack.Screen name="billing" options={{ presentation: 'modal' }} />
         </Stack>
       </SafeAreaProvider>

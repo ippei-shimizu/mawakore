@@ -23,8 +23,6 @@ const ButtonContext = createContext<ButtonContextValue>({ size: 'md', disabled: 
 export type ButtonProps = Omit<PressableProps, 'style' | 'children'> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** 横幅いっぱいに広げる。 */
-  block?: boolean;
   style?: ViewStyle;
   children: React.ReactNode;
 };
@@ -42,7 +40,6 @@ export type ButtonProps = Omit<PressableProps, 'style' | 'children'> & {
 export function Button({
   variant = 'coral',
   size = 'md',
-  block = false,
   disabled = false,
   style,
   children,
@@ -62,7 +59,6 @@ export function Button({
           styles.base,
           sizeStyles[size],
           isGhost ? styles.ghost : { backgroundColor: backgroundFor(variant), ...hardShadow(4) },
-          block ? styles.block : null,
           isDisabled ? styles.disabled : null,
           // 押下時は影のぶんだけ沈み込ませる。ネオブルータリズム定番の手触り。
           pressed && !isGhost && !isDisabled ? styles.pressed : null,
@@ -121,9 +117,6 @@ const styles = StyleSheet.create({
     borderWidth: 0,
     paddingVertical: Spacing.sm,
     paddingHorizontal: Spacing.sm,
-  },
-  block: {
-    alignSelf: 'stretch',
   },
   pressed: {
     transform: [{ translateX: 4 }, { translateY: 4 }],

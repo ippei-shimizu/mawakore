@@ -6,22 +6,19 @@ import type { CollectionItem, Series, Shelf } from './types';
  * Supabase未構築のあいだ、画面を動かすためのモックデータ（`docs/mawakore-design-doc.md` §5 のRPC接続前）。
  *
  * ここが棚・シリーズ・アイテムの唯一のモック供給元で、他featureもこれを読む。
- * シリーズ名・キャラ名はすべて架空のもの。実在のカプセルトイ商品名は使わない。
+ * シリーズ名はすべて架空のもの。実在のカプセルトイ商品名は使わない。
+ *
+ * アイテムは名前を持たない（PRD §2.3）ため、切り抜き写真が入るまでの見分けは色だけ。
+ * 同じ色が複数あるのはダブりの表現で、それで正しい。
  */
 
-/** 未所持は名前を伏せる（PRD §3 シルエット表示）ため、UI側で使う伏せ字。 */
-export const UNKNOWN_ITEM_NAME = '？？？';
-
-type ItemSeed = { name: string; color: AccentColor; owned: boolean; duplicates?: number };
-
-function buildItems(seriesId: string, seeds: readonly ItemSeed[]): CollectionItem[] {
-  return seeds.map((seed, index) => ({
+function buildItems(seriesId: string, colors: readonly AccentColor[], firstDay: number): CollectionItem[] {
+  return colors.map((color, index) => ({
     id: `${seriesId}-${index + 1}`,
     seriesId,
-    name: seed.name,
-    color: seed.color,
-    owned: seed.owned,
-    duplicates: seed.duplicates ?? 0,
+    // 入手日は撮影日時の自動記録（PRD §2.3）。モックでは1日ずつずらしておく。
+    acquiredAt: `2026-07-${String(firstDay + index).padStart(2, '0')}T12:00:00+09:00`,
+    color,
   }));
 }
 
@@ -33,16 +30,8 @@ const mochiZoo: Series = {
   unitPrice: 400,
   isCompleted: false,
   accent: 'coral',
-  items: buildItems('series-mochi-zoo', [
-    { name: 'もちカピバラ', color: 'yellow', owned: true, duplicates: 2 },
-    { name: 'もちアルパカ', color: 'coral', owned: true },
-    { name: 'もちペンギン', color: 'blue', owned: true, duplicates: 1 },
-    { name: 'もちカワウソ', color: 'green', owned: true },
-    { name: 'もちハリネズミ', color: 'lavender', owned: true },
-    { name: 'もちナマケモノ', color: 'pink', owned: false },
-    { name: 'もちシマウマ', color: 'blue', owned: false },
-    { name: 'もちレッサーパンダ', color: 'coral', owned: false },
-  ]),
+  // 8種のうち5種ぶんを所持。うち coral と blue はダブりがあるので同じ色が2枚ある。
+  items: buildItems('series-mochi-zoo', ['yellow', 'coral', 'coral', 'blue', 'blue', 'green', 'violet'], 1),
 };
 
 const sleepyCats: Series = {
@@ -52,32 +41,20 @@ const sleepyCats: Series = {
   totalCount: 6,
   unitPrice: 300,
   isCompleted: true,
-  accent: 'lavender',
-  items: buildItems('series-sleepy-cats', [
-    { name: 'まるまり三毛', color: 'yellow', owned: true },
-    { name: 'のびのび黒猫', color: 'lavender', owned: true, duplicates: 3 },
-    { name: 'ごろごろ茶トラ', color: 'coral', owned: true },
-    { name: 'すやすやサバトラ', color: 'blue', owned: true },
-    { name: 'ぐったり白猫', color: 'green', owned: true, duplicates: 1 },
-    { name: 'ねぼすけハチワレ', color: 'pink', owned: true },
-  ]),
+  accent: 'violet',
+  items: buildItems('series-sleepy-cats', ['yellow', 'violet', 'violet', 'coral', 'blue', 'green', 'pink'], 8),
 };
 
 const deepSea: Series = {
   id: 'series-deep-sea',
   shelfId: 'shelf-desk',
   name: '深海生物コレクション',
-  // 全種類数が分からないシリーズ（PRD §4「任意入力。分かる人だけ」）。
+  // 全種類数が分からないシリーズ（PRD §4「任意入力。分かる人だけ」）。進捗バーは出ない。
   totalCount: null,
   unitPrice: 500,
   isCompleted: false,
   accent: 'blue',
-  items: buildItems('series-deep-sea', [
-    { name: 'メンダコ', color: 'pink', owned: true },
-    { name: 'ダイオウグソクムシ', color: 'lavender', owned: true },
-    { name: 'チョウチンアンコウ', color: 'yellow', owned: true, duplicates: 1 },
-    { name: 'リュウグウノツカイ', color: 'blue', owned: false },
-  ]),
+  items: buildItems('series-deep-sea', ['pink', 'violet', 'yellow'], 15),
 };
 
 const miniCafe: Series = {
@@ -88,13 +65,7 @@ const miniCafe: Series = {
   unitPrice: 500,
   isCompleted: false,
   accent: 'green',
-  items: buildItems('series-mini-cafe', [
-    { name: 'クリームソーダ', color: 'green', owned: true },
-    { name: 'ナポリタン', color: 'coral', owned: true },
-    { name: 'プリンアラモード', color: 'yellow', owned: true, duplicates: 1 },
-    { name: 'コーヒーサイフォン', color: 'blue', owned: false },
-    { name: 'レジスター', color: 'pink', owned: false },
-  ]),
+  items: buildItems('series-mini-cafe', ['green', 'coral', 'yellow'], 18),
 };
 
 const mushroomFairies: Series = {
@@ -105,14 +76,7 @@ const mushroomFairies: Series = {
   unitPrice: 400,
   isCompleted: false,
   accent: 'pink',
-  items: buildItems('series-mushroom-fairies', [
-    { name: 'ベニテングの妖精', color: 'coral', owned: true },
-    { name: 'シイタケの妖精', color: 'yellow', owned: true },
-    { name: 'エノキの妖精', color: 'lavender', owned: false },
-    { name: 'マイタケの妖精', color: 'green', owned: false },
-    { name: 'シメジの妖精', color: 'blue', owned: false },
-    { name: 'トリュフの妖精', color: 'pink', owned: false },
-  ]),
+  items: buildItems('series-mushroom-fairies', ['coral', 'yellow'], 22),
 };
 
 export const mockShelves: readonly Shelf[] = [
@@ -138,14 +102,12 @@ export function findMockSeries(seriesId: string): Series | undefined {
   return mockSeries.find((series) => series.id === seriesId);
 }
 
-/** まだどの棚にも分類していないアイテム。積み上げ（PRD §1）に置かれる。 */
-export const mockUnsortedItems: readonly CollectionItem[] = buildItems('unsorted', [
-  { name: 'なぞのカプセル', color: 'yellow', owned: true },
-  { name: 'ちいさいロボ', color: 'blue', owned: true },
-  { name: 'まめカエル', color: 'green', owned: true, duplicates: 1 },
-  { name: 'おすわりクマ', color: 'coral', owned: true },
-  { name: 'ほしのかけら', color: 'lavender', owned: true },
-]);
+/** まだどの棚にも分類していないアイテム。積み上げに普通に表示される（PRD §2.4）。 */
+export const mockUnsortedItems: readonly CollectionItem[] = buildItems(
+  'unsorted',
+  ['yellow', 'blue', 'green', 'green', 'coral', 'violet', 'pink'],
+  25,
+);
 
 /** 無料プランで作れる棚の数（PRD §5, §11.2）。 */
 export const FREE_SHELF_LIMIT = 2;

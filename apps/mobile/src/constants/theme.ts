@@ -1,10 +1,18 @@
 /**
  * まわコレのデザイントークン。
  *
- * 世界観の根拠は `docs/mawakore-prd.md` §13.1（カプセルの半透明感／原色に近いポップな配色／
- * 玩具・ゲーム筐体系の質感。ぬい日和的なパステルと過度なミニマルは避ける）。
- * 具体的な表現は `mockups/まわコレ App.dc.html` で「確定した方向性」とされている
- * マルチカラー・ネオブルータリズム（太い黒アウトライン＋オフセットの硬い影＋原色ブロック）を採る。
+ * 唯一の根拠は `docs/mawakore-prd.md` §13.1:
+ * - モチーフ: カプセルの半透明感／**原色に近いポップな配色**／**筐体のメタリックな質感**
+ * - 避けるもの: **ぬい日和的なパステル・生成りの優しさ**／過度なミニマル
+ * - 参考: PlayStation、Nintendo 2001 など玩具・ゲーム筐体系
+ *
+ * したがって地は生成り・クリームではなく**冷たい金属寄りのグレー**、アクセントは
+ * 彩度を落とさない原色に寄せる。パステルのミント／ラベンダー／ピンクは、PRD §12.4 が
+ * **有料テーマ「パステル各色」**に割り当てている色域なので、標準テーマでは使わない。
+ *
+ * 輪郭の作り方（太い黒アウトライン＋ぼかさないオフセット影＋原色ブロック）は
+ * `mockups/` を叩き台にしている。ただし `mockups/README.md` のとおりモックは案の一つであり、
+ * 配色そのものは踏襲していない。
  *
  * 着せ替え（PRD §12）はこのトークンを差し替えることで実現する前提のため、
  * **個別の画面に色・角丸・線幅をハードコードしないこと。**
@@ -12,14 +20,18 @@
 
 import { Platform } from 'react-native';
 
-/** 原色ブロックに使うアクセント色。カプセルの色分けにもそのまま使う。 */
+/**
+ * 原色ブロックに使うアクセント色。カプセルの色分けにもそのまま使う。
+ * すべて `ink` の文字を載せてWCAG AAを満たす明度に揃えてある（載せる文字色を色ごとに
+ * 出し分けずに済ませるため）。新しい色を足すときもこの条件を守ること。
+ */
 export const AccentColors = {
-  coral: '#FF6B4A',
-  yellow: '#FFD400',
-  green: '#7CD98A',
-  blue: '#5DB0FF',
-  pink: '#C567A0',
-  lavender: '#B79BE8',
+  coral: '#FF4B2B',
+  yellow: '#FFC700',
+  green: '#00D26A',
+  blue: '#3DA5FF',
+  pink: '#FF4FA3',
+  violet: '#9A6BFF',
 } as const;
 
 export type AccentColor = keyof typeof AccentColors;
@@ -28,29 +40,34 @@ export type AccentColor = keyof typeof AccentColors;
 export const AccentColorNames = Object.keys(AccentColors) as readonly AccentColor[];
 
 export const Colors = {
-  /** アウトライン兼テキストの基本色。ネオブルータリズムの骨格。 */
-  ink: '#111111',
-  inkMuted: '#6B6455',
-  inkSubtle: '#8B8370',
-  inkInverse: '#FFFCF4',
+  /** アウトライン兼テキストの基本色。輪郭の骨格。 */
+  ink: '#101014',
+  inkMuted: '#5A6070',
+  inkSubtle: '#858C9C',
+  inkInverse: '#FFFFFF',
 
-  /** 画面地。全画面で共通のソフトクリーム。 */
-  background: '#FBF8E8',
-  /** 画面地に敷く方眼グリッドの線。 */
-  backgroundGrid: '#C9D9AE',
+  /** 画面地。筐体の塗装を思わせる冷たいグレー（PRD §13.1「筐体のメタリックな質感」）。 */
+  background: '#E7EAF2',
+  /** 画面地に敷くグリッドの線。筐体のパネル目地の見立て。 */
+  backgroundGrid: '#C6CCDC',
 
-  surface: '#FFF6E4',
-  surfaceRaised: '#FFFCF4',
-  surfaceSunken: '#F2EBD6',
+  surface: '#F4F6FB',
+  surfaceRaised: '#FFFFFF',
+  surfaceSunken: '#D6DBE7',
 
-  /** 未所持アイテムのシルエット（PRD §3 棚ビュー）。 */
-  silhouette: '#DCD3BC',
+  /** 筐体のメタリックな面。つまみ・投入口まわりの見立てに使う。 */
+  metal: '#AFB7C7',
+  metalLight: '#DCE1EC',
+  metalDark: '#78808F',
+
+  /** 未所持アイテムのシルエット（MRD §5.1: 未所持はシルエット表示）。 */
+  silhouette: '#C3C9D8',
 
   /** モーダルの背後を覆う膜。 */
-  scrim: 'rgba(17, 17, 17, 0.45)',
+  scrim: 'rgba(16, 16, 20, 0.45)',
 
   /** カプセルの上半分。半透明のプラスチック感を出す（PRD §13.1）。 */
-  capsuleShell: 'rgba(253, 251, 245, 0.78)',
+  capsuleShell: 'rgba(255, 255, 255, 0.72)',
 
   ...AccentColors,
 } as const;

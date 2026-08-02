@@ -2,25 +2,31 @@ import { useMemo } from 'react';
 import { StyleSheet, View, useWindowDimensions, type ViewProps } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
-import { Colors, GridSize, Spacing, type ThemeColor } from '@/constants/theme';
+import { Colors, GridSize, type ThemeColor } from '@/constants/theme';
 
 export type ScreenProps = ViewProps & {
   /** 方眼グリッドを敷くか。既定は敷く。 */
   grid?: boolean;
   background?: ThemeColor;
-  /** セーフエリアを確保する辺。既定は上下。 */
+  /**
+   * セーフエリアを確保する辺。
+   *
+   * 既定は `['top']`——タブ配下の画面ではネイティブタブバーが下端の
+   * ホームインジケータ領域をすでに覆っており、`bottom`を足すと二重に空く。
+   * タブの外の画面（スタック・モーダル）は提示のされ方に応じて明示的に渡すこと:
+   * フルスクリーンのスタックなら `['top', 'bottom']`、
+   * iOSのシート表示（`presentation: 'modal'`）は上端がステータスバーに掛からないため `['bottom']`。
+   */
   edges?: readonly Edge[];
-  padded?: boolean;
 };
 
-const DEFAULT_EDGES: readonly Edge[] = ['top', 'bottom'];
+const DEFAULT_EDGES: readonly Edge[] = ['top'];
 
 /** 全画面共通の地。ソフトクリーム地＋方眼グリッド（mockups の確定方向性）。 */
 export function Screen({
   grid = true,
   background = 'background',
   edges = DEFAULT_EDGES,
-  padded = false,
   style,
   children,
   ...rest
@@ -28,7 +34,7 @@ export function Screen({
   return (
     <View style={[styles.root, { backgroundColor: Colors[background] }]} {...rest}>
       {grid ? <GridBackground /> : null}
-      <SafeAreaView edges={edges} style={[styles.safe, padded ? styles.padded : null, style]}>
+      <SafeAreaView edges={edges} style={[styles.safe, style]}>
         {children}
       </SafeAreaView>
     </View>
@@ -66,9 +72,6 @@ const styles = StyleSheet.create({
   },
   safe: {
     flex: 1,
-  },
-  padded: {
-    paddingHorizontal: Spacing.lg,
   },
   gridLine: {
     position: 'absolute',

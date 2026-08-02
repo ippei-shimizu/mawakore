@@ -33,11 +33,16 @@ export function ShelfScreen() {
       <ScreenHeader
         title="棚"
         trailing={
-          <Button variant="coral" size="sm" onPress={() => router.push('/capture')}>
+          // PRD §2.1「とりあえず撮る」。棚を決めずに撮り、未分類として積み上げに入る経路。
+          <Button
+            variant="coral"
+            size="sm"
+            accessibilityLabel="とりあえず撮る"
+            onPress={() => router.push('/capture')}
+          >
             <ButtonIcon>
               <Icon name="camera.fill" size={14} />
             </ButtonIcon>
-            <ButtonText>撮る</ButtonText>
           </Button>
         }
       />
@@ -48,7 +53,10 @@ export function ShelfScreen() {
         ListFooterComponent={<ShelfLimitNotice count={mockShelves.length} />}
         renderItem={({ item: row }) =>
           row.kind === 'shelf' ? (
-            <ShelfSectionHeader shelf={row.shelf} />
+            <ShelfSectionHeader
+              shelf={row.shelf}
+              onCapture={() => router.push({ pathname: '/capture', params: { shelfId: row.shelf.id } })}
+            />
           ) : (
             <SeriesCard
               series={row.series}
@@ -88,9 +96,15 @@ function ShelfLimitNotice({ count }: { count: number }) {
           {`無料プランで作れる棚は${FREE_SHELF_LIMIT}つまで。それ以上のアイテムは積み上げに置かれます。`}
         </Text>
       </View>
-      <Button variant="yellow" size="sm" onPress={() => router.push('/billing')}>
-        <ButtonText>プランを見る</ButtonText>
-      </Button>
+      {remaining > 0 ? (
+        <Button variant="yellow" size="sm" onPress={() => router.push('/shelf-settings')}>
+          <ButtonText>棚をつくる</ButtonText>
+        </Button>
+      ) : (
+        <Button variant="yellow" size="sm" onPress={() => router.push('/billing')}>
+          <ButtonText>プランを見る</ButtonText>
+        </Button>
+      )}
     </Card>
   );
 }
