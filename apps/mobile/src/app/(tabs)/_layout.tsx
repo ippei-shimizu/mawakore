@@ -18,7 +18,7 @@ export default function TabsLayout() {
         <NativeTabs.Trigger.Icon sf="text.bubble.fill" md="forum" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="profile">
-        <NativeTabs.Trigger.Label>プロフィール</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>マイページ</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="person.fill" md="person" />
       </NativeTabs.Trigger>
     </NativeTabs>
