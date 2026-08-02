@@ -1,3 +1,4 @@
+export { Avatar, type AvatarProps } from './avatar';
 export { Badge, BadgeText, type BadgeProps } from './badge';
 export {
   Button,
