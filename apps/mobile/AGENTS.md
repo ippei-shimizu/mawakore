@@ -103,6 +103,7 @@ export { PitScreen as default } from '@/features/pit'
 - プリセットは`jest-expo/ios`（全プラットフォーム版の`jest-expo`ではない）。最低対応OSがiOS 17でありAndroid/Webは対象外のため、無駄に3倍走らせない
 - **`jest-expo` 57系はjest 29系に依存している。** jest 30を入れると`jest-runtime`と`jest-mock`のバージョンがずれて全スイートが起動時に落ちるため、上げないこと
 - **RNTL v14の`render`は非同期。** `const { getByText } = await render(<Foo />)` と書く。`screen`シングルトンはこの構成では解決に失敗するため使わない
+- **`fireEvent`も同様に非同期。** `await fireEvent.press(...)` にしないと押下による状態更新が反映されず、`act()`の警告とともに後続のテストまで巻き添えで壊れる
 - テストファイルは対象と同じ場所に置く（`button.tsx` の隣に `button.test.tsx`）。コロケーションの原則をテストにも適用する
 
 ### 何をテストするか
