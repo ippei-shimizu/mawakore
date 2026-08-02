@@ -95,6 +95,26 @@ export { PitScreen as default } from '@/features/pit'
 - 自作前に、必ず既存OSSパッケージ（`modules/background-removal/README.md`に記載の3つ）を先に検証する
 - 参照: `references/jsi/threading-safety.md`, `references/jsi/calling-js-and-async.md`
 
-## テスト（現状未整備）
+## テスト
 
-テストランナーは未導入（`apps/mobile/package.json`にjest/vitest等の記載なし）。テスト方針を決めずに機能実装を進めない——最初のfeature実装に着手するタイミングで、ツール選定も含めて決定すること。この節は決定後に更新する。
+**ランナーは jest + `jest-expo/ios` プリセット、描画のテストは `@testing-library/react-native`（RNTL）。** `pnpm --filter @mawakore/mobile test` で走る。
+
+- vitestではなくjestにした理由: `jest-expo`がExpoのネイティブモジュールのモックとtransform設定を丸ごと供給するため。vitestだと同等の環境を自前で組む必要がある
+- プリセットは`jest-expo/ios`（全プラットフォーム版の`jest-expo`ではない）。最低対応OSがiOS 17でありAndroid/Webは対象外のため、無駄に3倍走らせない
+- **`jest-expo` 57系はjest 29系に依存している。** jest 30を入れると`jest-runtime`と`jest-mock`のバージョンがずれて全スイートが起動時に落ちるため、上げないこと
+- **RNTL v14の`render`は非同期。** `const { getByText } = await render(<Foo />)` と書く。`screen`シングルトンはこの構成では解決に失敗するため使わない
+- テストファイルは対象と同じ場所に置く（`button.tsx` の隣に `button.test.tsx`）。コロケーションの原則をテストにも適用する
+
+### 何をテストするか
+
+看板機能（pit / capture）の描画品質やネイティブ連携は自動テストでは担保できない。テストで守るのは**仕様がそのまま式になっている箇所**に絞る。
+
+- ドメインのロジック（コンプ進捗の計算、投資額、公開範囲の判定など。PRDの表がそのまま条件になっているもの）
+- `components/ui/`の振る舞い（押せる／押せない、compound componentsが子を正しく描画するか）
+- 画面がPRDの文言・数値を正しく出しているか（未所持を伏せる、全種類数が未入力なら所持数だけを出す、等）
+
+見た目そのもの（色・影・余白）はスナップショットで固めない。デザイン調整のたびに無意味に落ちるため。
+
+## 見た目の確認
+
+iOSシミュレータが使えない環境では、`npx expo export --platform web` で書き出したものをヘッドレスブラウザで開くと各画面の見た目を確認できる。ただし**タブバーの位置やSF Symbolsはweb版では実機と一致しない**（`NativeTabs`はweb向けの近似描画になり、`expo-symbols`はフォールバックの四角に落ちる）。レイアウト・配色・文言の確認までに留め、最終確認はシミュレータで行うこと。
