@@ -7,7 +7,7 @@ description: RLS/RPC・Supabase migrations・pitのSkia/Reanimated 60fps・ネ�
 
 まわコレ固有のリスク領域（RLS/RPC権限、pit(Skia+Reanimated)の60fps、ネイティブモジュールのスレッド安全性）に絞ってdiffをレビューする。一般的なコード品質（correctness/reuse/simplification/efficiency）は`/code-review`が担当するため、ここでは扱わない。
 
-背景・設計方針: カウシェの事例（AI DevEx Conference 2026「全PRの83%がAIレビューだけでマージできるようになった開発組織」）を参考に、危険度マップ・BUG/SUGGESTION分離・エスカレーション条件という**構造**は輸入しつつ、AI承認だけでのauto-mergeという**到達点**は輸入していない。まわコレはテスト基盤が未整備で、ネイティブビルドはApp Store審査を経るため即revertできず、RLS/RPCの権限漏洩は10代ユーザーを含み即個人情報事故になりうる——カウシェの前提を満たさないため、このスキルは常にBUG/SUGGESTIONの指摘とエスカレーション判定までに留め、マージの最終判断は常に人間が行う。
+背景・設計方針: 危険度マップ・BUG/SUGGESTION分離・エスカレーション条件という構造でリスクを機械的に切り分けるが、AI承認だけでのauto-mergeは採用しない。まわコレはテスト基盤が未整備で、ネイティブビルドはApp Store審査を経るため即revertできず、RLS/RPCの権限漏洩は10代ユーザーを含み即個人情報事故になりうるため、このスキルは常にBUG/SUGGESTIONの指摘とエスカレーション判定までに留め、マージの最終判断は常に人間が行う。
 
 ## 手順
 
