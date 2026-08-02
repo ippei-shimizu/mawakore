@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## プロジェクトの現状
 
-このリポジトリには現時点で**企画ドキュメントとUIモックアップのみ**が存在し、アプリのコード・`package.json`・ビルドシステム・リンター・テストスイートはまだ存在しません。これらが存在する前提でコマンドを参照しないこと（実行前に必ず確認する）。計画中のアーキテクチャ（後述）もまだ雛形化されていません。
+`apps/mobile`にExpo Router/TypeScriptアプリの雛形とpnpmモノレポ構成（`packages/shared`, `packages/supabase`）が構築済み。ただし`features/*`の中身（画面・ロジック）はまだ実装されていない（各`features/*/README.md`にPRD対応節と想定構成のみ記載）。ディレクトリ構造・コンポーネント設計の具体的なルールは`apps/mobile/AGENTS.md`を参照すること。
 
 ## ドキュメント（この順で読むこと）
 
@@ -28,7 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 プロダクトはiOSアプリ（Expo/React Native）で、プロダクトの差別化そのものである2つの看板機能を持つ。これらの品質は絶対に妥協しないこと。
 
 1. 端末内での背景自動切り抜き（Vision frameworkを、自作のExpo Modules API Swiftラッパー経由で呼ぶ）
-2. ジャイロ連動の物理演算（「傾けると転がる」）。React Native Skia + Reanimated 3のworklet内で描画、**60fps必須**
+2. ジャイロ連動の物理演算（「傾けると転がる」）。React Native Skia + Reanimated（v4）のworklet内で描画、**60fps必須**。バージョン起因の実装上の注意点（`runOnJS`廃止等）は`apps/mobile/AGENTS.md`参照
 
 実装時に維持すべき主要なアーキテクチャ上の決定：
 
@@ -38,7 +38,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 最低対応OSは**iOS 17**（Vision frameworkの前景マスク生成APIが必要とする最低バージョン）。
 - 開発は必ず**Expo prebuild + dev client**を使うこと。ネイティブモジュールを含むためExpo Goは使用不可。
 - 積み上げ・棚のメイン画面に3Dレンダラを導入しないこと（Design Doc §4.3で明示的に不採用）。将来的な例外として、開封演出のような一度きりの見せ場でのReact Three Fiber利用のみ許容されている。
-- 計画中のリポジトリ構成（未作成）はpnpm workspacesによるモノレポ：`apps/mobile`（Expoアプリ）、`packages/shared`（型定義・定数）、`packages/supabase`（マイグレーション・RPC関数・生成された型）、`docs/`。
+- リポジトリ構成はpnpm workspacesによるモノレポ：`apps/mobile`（Expoアプリ）、`packages/shared`（型定義・定数）、`packages/supabase`（マイグレーション・RPC関数・生成された型）、`docs/`。
 
 ## `mockups/`
 
