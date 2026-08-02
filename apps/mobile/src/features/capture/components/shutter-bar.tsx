@@ -59,8 +59,10 @@ export function ShutterBar({ mode, shotCount, onShutter, onFinish }: ShutterBarP
         </View>
       </View>
 
+      {/* PRD §2.2 C のライブラリ取り込みは採用済みだが未実装。ボタンをdisabledにして
+          存在だけ示す。「いつ用意する」といった開発都合の告知はUIに出さない。 */}
       <Text variant="caption" color="inkSubtle" align="center">
-        ライブラリからのまとめて取り込みは、写真へのアクセスとあわせて用意します
+        ライブラリからのまとめて取り込みは準備中です
       </Text>
     </View>
   );

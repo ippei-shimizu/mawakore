@@ -40,10 +40,11 @@ export function FirstItemScreen() {
         <Text variant="body" color="inkMuted" align="center">
           これでコレクションのはじまり。撮るたびに、ここに積み上がっていきます。
         </Text>
-        {/* 看板機能その2（傾けると転がる）へ期待を繋いでから積み上げビューへ送り出す。 */}
+        {/* 看板機能その2（傾けると転がる）へ期待を繋いでから積み上げビューへ送り出す。
+            ただし物理演算はPoC未着手（Design Doc §9）なので、いま試せるとは書かない。 */}
         <Card background="surface" padding="lg" depth={3} style={styles.note}>
           <Text variant="label" color="inkMuted" align="center">
-            積み上げの画面で端末を傾けると、飾ったカプセルトイがころころ転がります。
+            集めたカプセルトイは、積み上げの画面にたまっていきます。
           </Text>
         </Card>
         <Button variant="coral" size="lg" onPress={finish}>

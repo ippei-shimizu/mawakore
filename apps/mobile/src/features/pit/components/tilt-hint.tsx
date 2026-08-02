@@ -8,6 +8,10 @@ import { Spacing } from '@/constants/theme';
  *
  * 積み上げは説明文なしで伝わるのが強みだが、傾ける操作は画面上に手掛かりが無い。
  * ここだけは言葉で示す。動きそのものの実装はPoC後（Design Doc §9）。
+ *
+ * 見出しで機能を伝えつつ、本文では**まだ動かないことを断る**。
+ * 「転がしてみてください」と誘うと、傾けても何も起きないことがその場で分かって
+ * 嘘になる。captureのプレースホルダ表示（`camera-viewfinder`）と基準を揃えている。
  */
 export function TiltHint() {
   return (
@@ -18,7 +22,7 @@ export function TiltHint() {
       <View style={styles.body}>
         <Text variant="heading">かたむけると、ジャラっと転がる</Text>
         <Text variant="caption" color="inkMuted">
-          端末をかたむけて、集めたカプセルトイを転がしてみてください。
+          いまは並んでいるだけ。転がる動きはこれから入ります。
         </Text>
       </View>
     </Card>
