@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EBE6DA}
+a{color:#214F36;text-decoration:none}a:hover{color:#E86622}
+</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="fig-cat" viewBox="0 0 40 40"><path d="M10 13 L14 4 L19 11 Z" fill="#D98C4A"></path><path d="M21 11 L26 4 L30 13 Z" fill="#D98C4A"></path><rect x="8" y="8" width="24" height="28" rx="12" fill="#D98C4A"></rect><circle cx="16" cy="21" r="1.8" fill="#3A322A"></circle><circle cx="24" cy="21" r="1.8" fill="#3A322A"></circle><path d="M18 26 Q20 28 22 26" stroke="#3A322A" fill="none" stroke-width="1.5" stroke-linecap="round"></path></symbol>
+<symbol id="fig-bird" viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="#3A3F45"></circle><circle cx="20" cy="14" r="9" fill="#3A3F45"></circle><circle cx="16.5" cy="13" r="1.6" fill="#F6F1E7"></circle><circle cx="23.5" cy="13" r="1.6" fill="#F6F1E7"></circle><path d="M18 16 L22 16 L20 19 Z" fill="#E8A13C"></path></symbol>
+<symbol id="fig-dino" viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="13" fill="#7BA05B"></rect><ellipse cx="20" cy="27" rx="8" ry="7" fill="#EFE6C8"></ellipse><circle cx="15" cy="16" r="1.8" fill="#33402A"></circle><circle cx="25" cy="16" r="1.8" fill="#33402A"></circle><circle cx="9" cy="10" r="2.4" fill="#5E7F45"></circle><circle cx="20" cy="6.5" r="2.4" fill="#5E7F45"></circle><circle cx="31" cy="10" r="2.4" fill="#5E7F45"></circle></symbol>
+<symbol id="fig-bear" viewBox="0 0 40 40"><circle cx="11" cy="10" r="5" fill="#A97B50"></circle><circle cx="29" cy="10" r="5" fill="#A97B50"></circle><rect x="7" y="7" width="26" height="29" rx="13" fill="#A97B50"></rect><ellipse cx="20" cy="25" rx="7" ry="6" fill="#E9D6B8"></ellipse><circle cx="15" cy="17" r="1.8" fill="#3A2E20"></circle><circle cx="25" cy="17" r="1.8" fill="#3A2E20"></circle><circle cx="20" cy="23" r="1.8" fill="#3A2E20"></circle></symbol>
+<symbol id="fig-ghost" viewBox="0 0 40 40"><path d="M8 20 a12 12 0 0 1 24 0 v12 q-4 -3 -8 0 q-4 3 -8 0 q-4 -3 -8 0 Z" fill="#F7F2E4" stroke="#DED4BE" stroke-width="1"></path><circle cx="16" cy="19" r="1.8" fill="#4A443A"></circle><circle cx="24" cy="19" r="1.8" fill="#4A443A"></circle></symbol>
+<symbol id="fig-mush" viewBox="0 0 40 40"><path d="M6 20 a14 13 0 0 1 28 0 Z" fill="#C75B39"></path><circle cx="14" cy="13" r="2.2" fill="#F3E7D2"></circle><circle cx="24" cy="10" r="1.8" fill="#F3E7D2"></circle><circle cx="29" cy="16" r="1.9" fill="#F3E7D2"></circle><rect x="14" y="20" width="12" height="14" rx="5" fill="#F0E4CC"></rect><circle cx="18" cy="26" r="1.4" fill="#4A443A"></circle><circle cx="22" cy="26" r="1.4" fill="#4A443A"></circle></symbol>
+<symbol id="fig-cup" viewBox="0 0 40 40"><rect x="7" y="10" width="22" height="24" rx="7" fill="#F0E7D2" stroke="#D8CBB0" stroke-width="1"></rect><path d="M29 16 h3 a4 5 0 0 1 0 10 h-3" fill="none" stroke="#D8CBB0" stroke-width="2.4"></path><circle cx="14" cy="20" r="1.7" fill="#4A443A"></circle><circle cx="22" cy="20" r="1.7" fill="#4A443A"></circle><path d="M15 25 Q18 27.5 21 25" stroke="#4A443A" fill="none" stroke-width="1.5" stroke-linecap="round"></path></symbol>
+<symbol id="fig-house" viewBox="0 0 40 40"><path d="M6 18 L20 6 L34 18 Z" fill="#5B7A99"></path><rect x="9" y="18" width="22" height="17" rx="3" fill="#F0E7D2"></rect><rect x="16" y="24" width="8" height="11" rx="3.5" fill="#5B7A99"></rect></symbol>
+<symbol id="fig-frog" viewBox="0 0 40 40"><circle cx="12" cy="10" r="4.5" fill="#6E9B57"></circle><circle cx="28" cy="10" r="4.5" fill="#6E9B57"></circle><circle cx="12" cy="9" r="1.6" fill="#33402A"></circle><circle cx="28" cy="9" r="1.6" fill="#33402A"></circle><rect x="6" y="10" width="28" height="25" rx="12" fill="#6E9B57"></rect><path d="M16 22 Q20 25 24 22" stroke="#33402A" fill="none" stroke-width="1.5" stroke-linecap="round"></path></symbol>
+<symbol id="fig-tree" viewBox="0 0 40 40"><circle cx="20" cy="13" r="9" fill="#5E8A54"></circle><circle cx="13" cy="19" r="7" fill="#6E9B57"></circle><circle cx="27" cy="19" r="7" fill="#6E9B57"></circle><rect x="17" y="24" width="6" height="12" rx="2.5" fill="#8A6844"></rect></symbol>
+<symbol id="fig-capo" viewBox="0 0 40 40"><path d="M4 20 a16 16 0 0 1 32 0 Z" fill="#FDFBF5" opacity="0.75"></path><path d="M4 20 a16 16 0 0 0 32 0 Z" fill="#D96B3B"></path><circle cx="20" cy="20" r="16" fill="none" stroke="#C9BFA9" stroke-width="1.2"></circle><ellipse cx="13" cy="11" rx="4" ry="2.4" fill="#FFFFFF" opacity="0.8" transform="rotate(-30 13 11)"></ellipse></symbol>
+<symbol id="fig-capg" viewBox="0 0 40 40"><path d="M4 20 a16 16 0 0 1 32 0 Z" fill="#FDFBF5" opacity="0.75"></path><path d="M4 20 a16 16 0 0 0 32 0 Z" fill="#4F7A5B"></path><circle cx="20" cy="20" r="16" fill="none" stroke="#C9BFA9" stroke-width="1.2"></circle><ellipse cx="13" cy="11" rx="4" ry="2.4" fill="#FFFFFF" opacity="0.8" transform="rotate(-30 13 11)"></ellipse></symbol>
+<symbol id="fig-flower" viewBox="0 0 40 40"><circle cx="20" cy="12" r="4" fill="#E8A13C"></circle><circle cx="13" cy="15" r="4" fill="#E2996B"></circle><circle cx="27" cy="15" r="4" fill="#E2996B"></circle><circle cx="15" cy="22" r="4" fill="#E2996B"></circle><circle cx="25" cy="22" r="4" fill="#E2996B"></circle><circle cx="20" cy="17" r="3.4" fill="#F3E7D2"></circle><path d="M15 28 h10 l-1.5 8 h-7 Z" fill="#B0623C"></path></symbol>
+</defs>
+</svg>
+<section style="padding:48px 56px;display:flex;flex-direction:column;gap:28px;font-family:'Zen Maru Gothic',sans-serif;color:#3E382E">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="font-size:13px;font-weight:700;color:#9A8F7C;letter-spacing:2px">TURN 4</div>
+    <div style="font-size:24px;font-weight:900">「集める」画面 — 線画スケッチ×イエロー路線（スクショ参照）</div>
+    <div style="font-size:14px;color:#7C7260">クリーム地・黒の線画イラスト・イエローのみをアクセントにした落ち着いたポップ。<a href="#4a">4a</a></div>
+  </div>
+  <div style="display:flex;gap:56px;flex-wrap:wrap;align-items:flex-start">
+
+    <div id="4a" style="display:flex;flex-direction:column;gap:14px;width:420px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:30px;height:30px;border-radius:9px;background:#111111;color:#FFD400;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;border:2px solid #111">4a</div>
+        <div style="font-size:16px;font-weight:700">線画スケッチ×イエローアクセント</div>
+      </div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="420px,860px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#F5EEE1;color:#181818;font-family:'Zen Maru Gothic',sans-serif">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:62px 20px 12px">
+            <div style="width:44px;height:44px;border-radius:999px;border:2px solid #181818;display:flex;align-items:center;justify-content:center;background:#F5EEE1"><svg width="24" height="24" viewBox="0 0 40 40"><use href="#fig-cat" xlink:href="#fig-cat"></use></svg></div>
+            <div style="display:flex;flex-direction:column">
+              <div style="font-size:16px;font-weight:800;color:#181818">まわコレさん</div>
+              <div style="font-size:11.5px;color:#6B6455">今日もいいコレクションを</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;background:#FFD400;border:2px solid #181818;border-radius:999px;padding:5px 12px 5px 8px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#181818"><path d="M12 2 L14.6 8.4 L21.5 9 L16.3 13.6 L18 20.5 L12 16.8 L6 20.5 L7.7 13.6 L2.5 9 L9.4 8.4 Z"></path></svg>
+              <div style="font-size:12px;font-weight:800;color:#181818">128個</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:0 20px 12px">
+            <div style="flex:1;display:flex;align-items:center;gap:8px;border:2px solid #181818;border-radius:999px;padding:9px 16px;background:#F5EEE1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21 L16.5 16.5" stroke-linecap="round"></path></svg><div style="font-size:12.5px;color:#6B6455">シリーズを探す…</div></div>
+            <div style="width:38px;height:38px;border-radius:999px;background:#FFD400;border:2px solid #181818;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="2.4" stroke-linecap="round"><path d="M12 5 v14 M5 12 h14"></path></svg></div>
+          </div>
+          <div style="flex:1;position:relative;margin:0 18px;background:#FFFCF4;border:2px solid #181818;border-radius:20px;overflow:hidden">
+            <div style="position:absolute;top:12px;left:12px;font-size:13px;font-weight:800;color:#181818;background:#FFFCF4;padding:2px 4px">カプセルトイ<span style="color:#6B6455;font-weight:500"> — 積み上げ</span></div>
+            <div style="position:absolute;inset:0;transform:{{ pileTransform }};transform-origin:50% 100%">
+              <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+                <svg width="{{ f.w }}" height="{{ f.w }}" viewBox="0 0 40 40" style="position:absolute;left:{{ f.l }};top:{{ f.t }};transform:rotate({{ f.r }}deg);filter:grayscale(0.25) contrast(1.05)"><use href="{{ f.u }}" xlink:href="{{ f.u }}"></use></svg>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;padding:16px 26px 10px;gap:16px">
+            <div style="display:flex;align-items:center;gap:8px;border:2px solid #181818;border-radius:14px;padding:9px 16px;background:#FFFCF4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 h3 l2 -2.5 h6 L17 8 h3 v11 H4 Z"></path><circle cx="12" cy="13" r="3.2"></circle></svg><div style="font-size:12.5px;font-weight:700;color:#181818">カメラで撮る</div></div>
+            <div style="background:#FFD400;border:2.5px solid #181818;border-radius:14px;padding:13px 26px;font-size:15px;font-weight:800;color:#181818;box-shadow:3px 3px 0 #181818">まわす！</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-around;background:#FFFCF4;border-top:2px solid #181818;padding:10px 10px 32px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#FFD400;border:2px solid #181818;border-radius:999px;padding:6px 12px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="2.2"><path d="M20 21 v-2 a4 4 0 0 0 -4 -4 H8 a4 4 0 0 0 -4 4 v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><div style="font-size:9.5px;font-weight:800;color:#181818">Friends</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="1.8" opacity="0.5"><circle cx="12" cy="12" r="8"></circle><path d="M4 12 h16" stroke-linecap="round"></path></svg><div style="font-size:9.5px;font-weight:600;color:#181818;opacity:0.5">集める</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="1.8" opacity="0.5"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M4 9 h16"></path></svg><div style="font-size:9.5px;font-weight:600;color:#181818;opacity:0.5">Stats</div></div>
+          </div>
+        </div>
+      </x-import>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFCF4;border:2px solid #181818;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#181818">クリーム地＋黒の細い線画。色はイエローのみに絞ったアクセント運用。手描き風の丸顔アバター、角丸カード、控えめな下影で「文具っぽい」上質な手触りに。</div>
+      </sc-if>
+    </div>
+
+  </div>
+</section>
+<section style="padding:48px 56px;display:flex;flex-direction:column;gap:28px;font-family:'Zen Maru Gothic',sans-serif;color:#3E382E">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="font-size:13px;font-weight:700;color:#9A8F7C;letter-spacing:2px">TURN 3</div>
+    <div style="font-size:24px;font-weight:900">「集める」画面 — ネオブルータリズム路線（スクショ参照）</div>
+    <div style="font-size:14px;color:#7C7260">太アウトライン・フラット原色・オフセットシャドウ・手描き風キャラ。<a href="#3a">3a</a> イエロー×ブラック / <a href="#3b">3b</a> マルチカラー</div>
+  </div>
+  <div style="display:flex;gap:56px;flex-wrap:wrap;align-items:flex-start">
+
+    <div id="3a" style="display:flex;flex-direction:column;gap:14px;width:420px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:30px;height:30px;border-radius:9px;background:#111111;color:#FFD400;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;border:2px solid #111">3a</div>
+        <div style="font-size:16px;font-weight:700">イエロー×ブラック・ネオブルータリズム</div>
+      </div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="420px,860px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#FBF8E8;background-image:linear-gradient(#8FAE5C 1px,transparent 1px),linear-gradient(90deg,#8FAE5C 1px,transparent 1px);background-size:24px 24px;color:#111111;font-family:'M PLUS Rounded 1c',sans-serif">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:62px 20px 10px">
+            <div style="width:36px;height:36px;border-radius:999px;background:#FF6B4A;border:2.5px solid #111;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 40 40"><use href="#fig-cat" xlink:href="#fig-cat"></use></svg></div>
+            <div style="font-size:22px;font-weight:900;letter-spacing:2px;color:#111">まわコレ</div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 a6 6 0 0 1 12 0 c0 5 2 6 2 7 H4 c0 -1 2 -2 2 -7 Z"></path></svg>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 18px 12px">
+            <div style="display:flex;align-items:center;gap:7px;background:#FFFFFF;border:2.5px solid #111;border-radius:10px;padding:7px 14px;font-size:12.5px;font-weight:800;color:#111;box-shadow:3px 3px 0 #111"><svg width="14" height="14" viewBox="0 0 40 40"><use href="#fig-capo" xlink:href="#fig-capo"></use></svg>カプセルトイ</div>
+            <div style="background:#111;color:#FFD400;border-radius:10px;padding:7px 14px;font-size:13px;font-weight:900">128個</div>
+          </div>
+          <div style="flex:1;position:relative;margin:0 18px;background:#FFFFFF;border:3px solid #111;border-radius:20px;box-shadow:6px 6px 0 #111;overflow:hidden">
+            <div style="position:absolute;top:10px;right:10px;background:#5DB0FF;border:2px solid #111;border-radius:8px;padding:3px 10px;font-size:10px;font-weight:900;color:#111;transform:rotate(3deg);z-index:2">SHAKE IT!</div>
+            <div style="position:absolute;inset:0;transform:{{ pileTransform }};transform-origin:50% 100%">
+              <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+                <svg width="{{ f.w }}" height="{{ f.w }}" viewBox="0 0 40 40" style="position:absolute;left:{{ f.l }};top:{{ f.t }};transform:rotate({{ f.r }}deg);filter:drop-shadow(2px 2px 0 #111)"><use href="{{ f.u }}" xlink:href="{{ f.u }}"></use></svg>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:16px 26px 10px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;width:70px">
+              <div style="width:56px;height:56px;border-radius:14px;background:#FFFFFF;border:2.5px solid #111;box-shadow:3px 3px 0 #111;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 h3 l2 -2.5 h6 L17 8 h3 v11 H4 Z"></path><circle cx="12" cy="13" r="3.4"></circle></svg></div>
+              <div style="font-size:10px;font-weight:800;color:#111;text-align:center;line-height:1.3">とる</div>
+            </div>
+            <div style="width:92px;height:92px;border-radius:999px;background:#FF6B4A;border:3.5px solid #111;box-shadow:5px 5px 0 #111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-top:-10px">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14 Q12 17 15.5 14"></path></svg>
+              <div style="font-size:14px;font-weight:900;color:#111">まわす</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;width:70px">
+              <div style="width:56px;height:56px;border-radius:14px;background:#FFFFFF;border:2.5px solid #111;box-shadow:3px 3px 0 #111;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 17 L9 13 L14 17 L17 14 L20 17"></path></svg></div>
+              <div style="font-size:10px;font-weight:800;color:#111">アルバム</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;background:#FFFFFF;border-top:3px solid #111;padding:10px 10px 32px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#FFD400;border:2px solid #111;border-radius:8px;padding:3px 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><circle cx="12" cy="12" r="8"></circle></svg></div><div style="font-size:9.5px;font-weight:900;color:#111">あつめる</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" opacity="0.4"><path d="M4 9 h16 M4 16 h16"></path></svg><div style="font-size:9.5px;font-weight:700;color:#111;opacity:0.4">ならべる</div></div>
+            <div style="display:flex;justify-content:center"><div style="width:48px;height:48px;border-radius:12px;background:#5DB0FF;border:3px solid #111;box-shadow:3px 3px 0 #111;display:flex;align-items:center;justify-content:center;margin-top:-18px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M12 5 v14 M5 12 h14"></path></svg></div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" opacity="0.4"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="14" width="16" height="7" rx="2"></rect></svg><div style="font-size:9.5px;font-weight:700;color:#111;opacity:0.4">タイムライン</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" opacity="0.4"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20 a7 7 0 0 1 14 0"></path></svg><div style="font-size:9.5px;font-weight:700;color:#111;opacity:0.4">マイページ</div></div>
+          </div>
+        </div>
+      </x-import>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFFFF;background:#FFFFFF;border:2.5px solid #111;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#111;box-shadow:4px 4px 0 #111">太い黒アウトライン＋オフセットシャドウ＋原色ブロックのネオブルータリズム。ドット地・手描き吹き出しバッジで玩具ポップに寄せる。</div>
+      </sc-if>
+    </div>
+
+    <div id="3b" style="display:flex;flex-direction:column;gap:14px;width:420px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:30px;height:30px;border-radius:9px;background:#111111;color:#7CD98A;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;border:2px solid #111">3b</div>
+        <div style="font-size:16px;font-weight:700">マルチカラー・ネオブルータリズム</div>
+      </div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="420px,860px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#FBF8E8;background-image:linear-gradient(#8FAE5C 1px,transparent 1px),linear-gradient(90deg,#8FAE5C 1px,transparent 1px);background-size:24px 24px;color:#111111;font-family:'M PLUS Rounded 1c',sans-serif">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:62px 20px 10px">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6 L9 12 L15 18"></path></svg>
+            <div style="font-size:21px;font-weight:900;letter-spacing:1px;color:#111">集める</div>
+            <div style="width:34px;height:34px;border-radius:999px;background:#FF6B4A;border:2px solid #111;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="12" r="4"></circle></svg></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:6px 18px 12px">
+            <div style="background:#FFD400;border:2.5px solid #111;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:800;color:#111">カプセルトイ</div>
+            <div style="background:#7CD98A;border:2.5px solid #111;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:800;color:#111">128個</div>
+          </div>
+          <div style="flex:1;position:relative;margin:0 18px;background:#FFF6E4;border:3px solid #111;border-radius:24px;box-shadow:7px 7px 0 #111;overflow:hidden">
+            <div style="position:absolute;inset:0;transform:{{ pileTransform }};transform-origin:50% 100%">
+              <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+                <svg width="{{ f.w }}" height="{{ f.w }}" viewBox="0 0 40 40" style="position:absolute;left:{{ f.l }};top:{{ f.t }};transform:rotate({{ f.r }}deg);filter:drop-shadow(2px 2px 0 #111)"><use href="{{ f.u }}" xlink:href="{{ f.u }}"></use></svg>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:16px 26px 10px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;width:70px">
+              <div style="width:56px;height:56px;border-radius:999px;background:#5DB0FF;border:2.5px solid #111;box-shadow:3px 3px 0 #111;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 h3 l2 -2.5 h6 L17 8 h3 v11 H4 Z"></path><circle cx="12" cy="13" r="3.4"></circle></svg></div>
+              <div style="font-size:10px;font-weight:800;color:#111">とる</div>
+            </div>
+            <div style="width:92px;height:92px;border-radius:999px;background:#FF6B4A;border:3.5px solid #111;box-shadow:5px 5px 0 #111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-top:-10px">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14 Q12 17 15.5 14"></path></svg>
+              <div style="font-size:14px;font-weight:900;color:#111">まわす</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;width:70px">
+              <div style="width:56px;height:56px;border-radius:999px;background:#FFD400;border:2.5px solid #111;box-shadow:3px 3px 0 #111;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 17 L9 13 L14 17 L17 14 L20 17"></path></svg></div>
+              <div style="font-size:10px;font-weight:800;color:#111">アルバム</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;background:#FFF6E4;border-top:3px solid #111;padding:10px 10px 32px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#7CD98A;border:2px solid #111;border-radius:8px;padding:3px 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><circle cx="12" cy="12" r="8"></circle></svg></div><div style="font-size:9.5px;font-weight:900;color:#111">あつめる</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" opacity="0.4"><path d="M4 9 h16 M4 16 h16"></path></svg><div style="font-size:9.5px;font-weight:700;color:#111;opacity:0.4">ならべる</div></div>
+            <div style="display:flex;justify-content:center"><div style="width:48px;height:48px;border-radius:12px;background:#B9A8E8;border:3px solid #111;box-shadow:3px 3px 0 #111;display:flex;align-items:center;justify-content:center;margin-top:-18px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M12 5 v14 M5 12 h14"></path></svg></div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" opacity="0.4"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="14" width="16" height="7" rx="2"></rect></svg><div style="font-size:9.5px;font-weight:700;color:#111;opacity:0.4">タイムライン</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" opacity="0.4"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20 a7 7 0 0 1 14 0"></path></svg><div style="font-size:9.5px;font-weight:700;color:#111;opacity:0.4">マイページ</div></div>
+          </div>
+        </div>
+      </x-import>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFFFF;background:#FFFFFF;border:2.5px solid #111;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#111;box-shadow:4px 4px 0 #111">パステル寄りの複数色ブロック＋太黒線。ヘッダーはシンプルな戻る/タイトル型。バッジ的なピル群で情報を分割。</div>
+      </sc-if>
+    </div>
+
+  </div>
+</section>
+<section style="padding:48px 56px;display:flex;flex-direction:column;gap:28px;font-family:'Zen Maru Gothic',sans-serif;color:#3E382E">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="font-size:13px;font-weight:700;color:#9A8F7C;letter-spacing:2px">TURN 2</div>
+    <div style="font-size:24px;font-weight:900">「集める」画面 — 追加テイスト：クリーム×ポップかわいい（スクショ参照）</div>
+    <div style="font-size:14px;color:#7C7260"><a href="#2a">2a</a> スクショ忠実 / <a href="#2b">2b</a> スクラップブック強め / <a href="#2c">2c</a> やわらかトーン</div>
+  </div>
+  <div style="display:flex;gap:56px;flex-wrap:wrap;align-items:flex-start">
+
+    <div id="2a" style="display:flex;flex-direction:column;gap:14px;width:420px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:30px;height:30px;border-radius:9px;background:#E8641F;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">2a</div>
+        <div style="font-size:16px;font-weight:700">スクショ忠実（オレンジロゴ×緑FAB）</div>
+      </div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="420px,860px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#F8F1E3;color:#4A4238;font-family:'Zen Maru Gothic',sans-serif">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:62px 20px 6px">
+            <div style="width:34px;height:34px;border-radius:999px;background:#F6D65C;border:2px solid #FFFDF6;box-shadow:0 1px 4px rgba(120,90,40,0.25);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 40 40"><use href="#fig-bird" xlink:href="#fig-bird"></use></svg></div>
+            <div style="font-size:22px;font-weight:900;letter-spacing:4px;color:#E8641F">まわコレ</div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 a6 6 0 0 1 12 0 c0 5 2 6 2 7 H4 c0 -1 2 -2 2 -7 Z"></path><path d="M10 20 a2.4 2.4 0 0 0 4 0"></path></svg>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 18px 10px">
+            <div style="display:flex;align-items:center;gap:7px;border:1.5px solid #C9BBA0;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:#4A4238;background:#FFFDF6"><svg width="14" height="14" viewBox="0 0 40 40"><use href="#fig-capo" xlink:href="#fig-capo"></use></svg>カプセルトイ</div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;background:#FFFDF6;border:1.5px solid #E5D9C2;border-radius:14px;padding:6px 14px;box-shadow:0 1px 3px rgba(120,90,40,0.12)"><div style="font-size:10.5px;color:#A39781;font-weight:700">コレクション数</div><div style="font-size:21px;font-weight:900;color:#4A4238;line-height:1.1">128</div></div>
+          </div>
+          <div style="flex:1;position:relative;margin:0 18px;background:rgba(255,255,255,0.55);border:2px solid rgba(185,172,148,0.8);border-radius:28px;box-shadow:inset 0 0 24px rgba(255,255,255,0.9),0 4px 10px rgba(120,90,40,0.12);overflow:hidden">
+            <div style="position:absolute;inset:0;transform:{{ pileTransform }};transform-origin:50% 100%">
+              <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+                <svg width="{{ f.w }}" height="{{ f.w }}" viewBox="0 0 40 40" style="position:absolute;left:{{ f.l }};top:{{ f.t }};transform:rotate({{ f.r }}deg)"><use href="{{ f.u }}" xlink:href="{{ f.u }}"></use></svg>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:14px 26px 8px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:70px">
+              <div style="width:58px;height:58px;border-radius:999px;background:#FFFDF6;border:1.5px solid #E5D9C2;box-shadow:0 2px 6px rgba(120,90,40,0.15);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A4238" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 h3 l2 -2.5 h6 L17 8 h3 v11 H4 Z"></path><circle cx="12" cy="13" r="3.4"></circle></svg></div>
+              <div style="font-size:10px;font-weight:700;color:#7C7260;text-align:center;line-height:1.4">カメラで<br>切り抜く</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0;margin-top:-14px">
+              <div style="width:96px;height:96px;border-radius:999px;background:linear-gradient(180deg,#FF8A3D,#E8641F 60%);border:5px solid #FFFDF6;box-shadow:0 6px 16px rgba(232,100,31,0.45),inset 0 -4px 0 rgba(0,0,0,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFDF6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><circle cx="9" cy="10" r="1" fill="#FFFDF6"></circle><circle cx="15" cy="10" r="1" fill="#FFFDF6"></circle><path d="M8.5 14 Q12 17 15.5 14"></path></svg>
+                <div style="font-size:14px;font-weight:900;color:#FFFDF6;letter-spacing:2px">まわす</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:70px">
+              <div style="width:58px;height:58px;border-radius:999px;background:#FFFDF6;border:1.5px solid #E5D9C2;box-shadow:0 2px 6px rgba(120,90,40,0.15);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A4238" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 17 L9 13 L14 17 L17 14 L20 17"></path></svg></div>
+              <div style="font-size:10px;font-weight:700;color:#7C7260">アルバム</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;background:#FFFDF6;border-top:1.5px solid #E5D9C2;padding:8px 10px 32px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#E8641F" stroke-width="2"><circle cx="12" cy="12" r="8"></circle><path d="M4 12 h16" stroke-linecap="round"></path></svg><div style="font-size:9.5px;font-weight:900;color:#E8641F">あつめる</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#A39781" stroke-width="1.8" stroke-linecap="round"><path d="M4 9 h16 M4 16 h16"></path><circle cx="9" cy="6.5" r="1.7"></circle><circle cx="15" cy="13.5" r="1.7"></circle></svg><div style="font-size:9.5px;font-weight:500;color:#A39781">ならべる</div></div>
+            <div style="display:flex;justify-content:center"><div style="width:46px;height:46px;border-radius:999px;background:#3E7C52;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(62,124,82,0.4);margin-top:-18px;border:3.5px solid #F8F1E3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF6" stroke-width="2.2" stroke-linecap="round"><path d="M12 5 v14 M5 12 h14"></path></svg></div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#A39781" stroke-width="1.8"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="14" width="16" height="7" rx="2"></rect></svg><div style="font-size:9.5px;font-weight:500;color:#A39781">タイムライン</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#A39781" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20 a7 7 0 0 1 14 0"></path></svg><div style="font-size:9.5px;font-weight:500;color:#A39781">マイページ</div></div>
+          </div>
+        </div>
+      </x-import>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFDF6;border:1.5px solid #E5D9C2;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#5C543F">スクショに忠実。クリーム紙地＋オレンジロゴ、大きな「まわす」ボタン、緑の＋FAB、タブは「あつめる／ならべる」のひらがな語彙。アバターを左上に。</div>
+      </sc-if>
+    </div>
+
+    <div id="2b" style="display:flex;flex-direction:column;gap:14px;width:420px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:30px;height:30px;border-radius:9px;background:#D9782E;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">2b</div>
+        <div style="font-size:16px;font-weight:700">スクラップブック強め（方眼×リボン×ステッカー）</div>
+      </div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="420px,860px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#FAF5E9;background-image:linear-gradient(#EDE3CC 1px,transparent 1px),linear-gradient(90deg,#EDE3CC 1px,transparent 1px);background-size:26px 26px;color:#4A4238;font-family:'Zen Maru Gothic',sans-serif">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:62px 20px 6px">
+            <div style="background:#E8641F;color:#FFFDF6;font-size:12px;font-weight:900;padding:5px 14px;border-radius:6px;transform:rotate(-3deg);box-shadow:2px 2px 0 rgba(74,66,56,0.2)">あつめる</div>
+            <div style="font-size:22px;font-weight:900;letter-spacing:4px;color:#214F36;border-bottom:4px solid #E8641F;padding-bottom:2px">まわコレ</div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 a6 6 0 0 1 12 0 c0 5 2 6 2 7 H4 c0 -1 2 -2 2 -7 Z"></path><path d="M10 20 a2.4 2.4 0 0 0 4 0"></path></svg>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 18px 10px">
+            <div style="display:flex;align-items:center;gap:7px;border:1.5px dashed #B8A888;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:#4A4238;background:#FFFDF6"><svg width="14" height="14" viewBox="0 0 40 40"><use href="#fig-capo" xlink:href="#fig-capo"></use></svg>カプセルトイ</div>
+            <div style="position:relative;display:flex;flex-direction:column;align-items:flex-end;background:#FFFDF6;border:1.5px solid #E5D9C2;border-radius:4px;padding:8px 14px 6px;box-shadow:2px 2px 0 rgba(74,66,56,0.12)">
+              <div style="position:absolute;top:-7px;left:50%;width:44px;height:12px;background:rgba(143,177,151,0.55);transform:translateX(-50%) rotate(-2deg)"></div>
+              <div style="font-size:10.5px;color:#A39781;font-weight:700">コレクション数</div><div style="font-size:21px;font-weight:900;color:#4A4238;line-height:1.1">128</div>
+            </div>
+          </div>
+          <div style="flex:1;position:relative;margin:0 18px;background:#FFFDF6;border:2px dashed #C9BBA0;border-radius:20px;overflow:hidden">
+            <div style="position:absolute;top:10px;left:-8px;background:#C75B39;color:#FFFDF6;font-size:10px;font-weight:900;padding:4px 16px 4px 20px;transform:rotate(-4deg);z-index:2;letter-spacing:1px">NEW</div>
+            <div style="position:absolute;inset:0;transform:{{ pileTransform }};transform-origin:50% 100%">
+              <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+                <svg width="{{ f.w }}" height="{{ f.w }}" viewBox="0 0 40 40" style="position:absolute;left:{{ f.l }};top:{{ f.t }};transform:rotate({{ f.r }}deg);filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(1px 2px 1px rgba(74,66,56,0.25))"><use href="{{ f.u }}" xlink:href="{{ f.u }}"></use></svg>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:14px 26px 8px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:70px">
+              <div style="width:58px;height:58px;border-radius:999px;background:#FFFDF6;border:2px solid #4A4238;box-shadow:2.5px 2.5px 0 rgba(74,66,56,0.18);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A4238" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 h3 l2 -2.5 h6 L17 8 h3 v11 H4 Z"></path><circle cx="12" cy="13" r="3.4"></circle></svg></div>
+              <div style="font-size:10px;font-weight:700;color:#7C7260;text-align:center;line-height:1.4">カメラで<br>切り抜く</div>
+            </div>
+            <div style="width:96px;height:96px;border-radius:999px;background:linear-gradient(180deg,#FF8A3D,#E8641F 60%);border:3px solid #4A4238;box-shadow:0 6px 0 #B04A12,4px 10px 0 rgba(74,66,56,0.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-top:-14px">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFDF6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><circle cx="9" cy="10" r="1" fill="#FFFDF6"></circle><circle cx="15" cy="10" r="1" fill="#FFFDF6"></circle><path d="M8.5 14 Q12 17 15.5 14"></path></svg>
+              <div style="font-size:14px;font-weight:900;color:#FFFDF6;letter-spacing:2px">まわす</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:70px">
+              <div style="width:58px;height:58px;border-radius:999px;background:#FFFDF6;border:2px solid #4A4238;box-shadow:2.5px 2.5px 0 rgba(74,66,56,0.18);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A4238" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 17 L9 13 L14 17 L17 14 L20 17"></path></svg></div>
+              <div style="font-size:10px;font-weight:700;color:#7C7260">アルバム</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;background:#FFFDF6;border-top:2px solid #4A4238;padding:8px 10px 32px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:#FBE7A3;border:1.5px solid #4A4238;border-radius:999px;padding:3px 13px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A4238" stroke-width="2"><circle cx="12" cy="12" r="8"></circle><path d="M4 12 h16" stroke-linecap="round"></path></svg></div><div style="font-size:9.5px;font-weight:900;color:#4A4238">あつめる</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#A39781" stroke-width="1.8" stroke-linecap="round"><path d="M4 9 h16 M4 16 h16"></path><circle cx="9" cy="6.5" r="1.7"></circle><circle cx="15" cy="13.5" r="1.7"></circle></svg><div style="font-size:9.5px;font-weight:500;color:#A39781">ならべる</div></div>
+            <div style="display:flex;justify-content:center"><div style="width:46px;height:46px;border-radius:999px;background:#3E7C52;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #275538;margin-top:-18px;border:2.5px solid #4A4238"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF6" stroke-width="2.2" stroke-linecap="round"><path d="M12 5 v14 M5 12 h14"></path></svg></div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#A39781" stroke-width="1.8"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="14" width="16" height="7" rx="2"></rect></svg><div style="font-size:9.5px;font-weight:500;color:#A39781">タイムライン</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#A39781" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20 a7 7 0 0 1 14 0"></path></svg><div style="font-size:9.5px;font-weight:500;color:#A39781">マイページ</div></div>
+          </div>
+        </div>
+      </x-import>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFDF6;border:1.5px dashed #B8A888;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#5C543F">参考ポスターの「紙もの」感を最大化。方眼紙地、リボンバッジ、マスキングテープ、白フチステッカーのフィギュア、押し込みボタン。手帳・スクラップブックの世界観。</div>
+      </sc-if>
+    </div>
+
+    <div id="2c" style="display:flex;flex-direction:column;gap:14px;width:420px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:30px;height:30px;border-radius:9px;background:#D97E4A;color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">2c</div>
+        <div style="font-size:16px;font-weight:700">やわらかトーン（彩度控えめ・余白多め）</div>
+      </div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="420px,860px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#FBF6EC;color:#55503F;font-family:'Zen Maru Gothic',sans-serif">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:62px 22px 8px">
+            <div style="width:34px;height:34px;border-radius:999px;background:#F3E3C0;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 40 40"><use href="#fig-bird" xlink:href="#fig-bird"></use></svg></div>
+            <div style="font-size:21px;font-weight:900;letter-spacing:5px;color:#D97E4A">まわコレ</div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B8370" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 a6 6 0 0 1 12 0 c0 5 2 6 2 7 H4 c0 -1 2 -2 2 -7 Z"></path><path d="M10 20 a2.4 2.4 0 0 0 4 0"></path></svg>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 22px 12px">
+            <div style="display:flex;align-items:center;gap:7px;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:700;color:#6E9271;background:#EDF2EA"><svg width="14" height="14" viewBox="0 0 40 40"><use href="#fig-capg" xlink:href="#fig-capg"></use></svg>カプセルトイ</div>
+            <div style="display:flex;align-items:baseline;gap:7px"><div style="font-size:11px;color:#A89C84;font-weight:700">コレクション数</div><div style="font-size:23px;font-weight:900;color:#D97E4A">128</div></div>
+          </div>
+          <div style="flex:1;position:relative;margin:0 22px;background:#FFFEFA;border-radius:30px;box-shadow:0 8px 22px rgba(150,125,80,0.14);overflow:hidden">
+            <div style="position:absolute;inset:0;transform:{{ pileTransform }};transform-origin:50% 100%">
+              <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+                <svg width="{{ f.w }}" height="{{ f.w }}" viewBox="0 0 40 40" style="position:absolute;left:{{ f.l }};top:{{ f.t }};transform:rotate({{ f.r }}deg)"><use href="{{ f.u }}" xlink:href="{{ f.u }}"></use></svg>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:16px 28px 8px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:70px">
+              <div style="width:56px;height:56px;border-radius:20px;background:#FFFEFA;box-shadow:0 3px 10px rgba(150,125,80,0.18);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#55503F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 h3 l2 -2.5 h6 L17 8 h3 v11 H4 Z"></path><circle cx="12" cy="13" r="3.4"></circle></svg></div>
+              <div style="font-size:10px;font-weight:700;color:#8B8370;text-align:center;line-height:1.4">カメラで<br>切り抜く</div>
+            </div>
+            <div style="width:92px;height:92px;border-radius:999px;background:#D97E4A;box-shadow:0 8px 20px rgba(217,126,74,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-top:-12px">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFEFA" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><circle cx="9" cy="10" r="1" fill="#FFFEFA"></circle><circle cx="15" cy="10" r="1" fill="#FFFEFA"></circle><path d="M8.5 14 Q12 17 15.5 14"></path></svg>
+              <div style="font-size:14px;font-weight:900;color:#FFFEFA;letter-spacing:2px">まわす</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:70px">
+              <div style="width:56px;height:56px;border-radius:20px;background:#FFFEFA;box-shadow:0 3px 10px rgba(150,125,80,0.18);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#55503F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 17 L9 13 L14 17 L17 14 L20 17"></path></svg></div>
+              <div style="font-size:10px;font-weight:700;color:#8B8370">アルバム</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;background:#FFFEFA;box-shadow:0 -4px 14px rgba(150,125,80,0.1);padding:10px 10px 32px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#D97E4A" stroke-width="2"><circle cx="12" cy="12" r="8"></circle><path d="M4 12 h16" stroke-linecap="round"></path></svg><div style="font-size:9.5px;font-weight:900;color:#D97E4A">あつめる</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#B0A68E" stroke-width="1.7" stroke-linecap="round"><path d="M4 9 h16 M4 16 h16"></path><circle cx="9" cy="6.5" r="1.7"></circle><circle cx="15" cy="13.5" r="1.7"></circle></svg><div style="font-size:9.5px;font-weight:500;color:#B0A68E">ならべる</div></div>
+            <div style="display:flex;justify-content:center"><div style="width:46px;height:46px;border-radius:999px;background:#6E9271;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(110,146,113,0.4);margin-top:-18px;border:3.5px solid #FBF6EC"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFEFA" stroke-width="2.2" stroke-linecap="round"><path d="M12 5 v14 M5 12 h14"></path></svg></div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#B0A68E" stroke-width="1.7"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="14" width="16" height="7" rx="2"></rect></svg><div style="font-size:9.5px;font-weight:500;color:#B0A68E">タイムライン</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#B0A68E" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20 a7 7 0 0 1 14 0"></path></svg><div style="font-size:9.5px;font-weight:500;color:#B0A68E">マイページ</div></div>
+          </div>
+        </div>
+      </x-import>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFEFA;border-radius:16px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#6E6650;box-shadow:0 3px 12px rgba(150,125,80,0.14)">同テイストを彩度控えめ・線なし・影ふんわりで。ボーダーの代わりにソフトシャドウ、くすみオレンジ×セージ。大人かわいい寄りの落ち着き。</div>
+      </sc-if>
+    </div>
+
+  </div>
+</section>
+<section style="padding:48px 56px;display:flex;flex-direction:column;gap:28px;font-family:'Zen Maru Gothic',sans-serif;color:#3E382E">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="font-size:13px;font-weight:700;color:#9A8F7C;letter-spacing:2px">TURN 1</div>
+    <div style="font-size:24px;font-weight:900">「集める」画面 — ビジュアル方向性の比較</div>
+    <div style="font-size:14px;color:#7C7260">看板機能（撮る→切り抜き→積み上がる）のホーム。<a href="#1a">1a</a> 参考画像路線 / <a href="#1b">1b</a> PRDポップ路線 / <a href="#1c">1c</a> 折衷案</div>
+  </div>
+  <div style="display:flex;gap:56px;flex-wrap:wrap;align-items:flex-start">
+
+    <div id="1a" style="display:flex;flex-direction:column;gap:14px;width:420px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:30px;height:30px;border-radius:9px;background:#214F36;color:#F6F1E7;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">1a</div>
+        <div style="font-size:16px;font-weight:700">あたたか雑貨路線（参考画像）</div>
+      </div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="420px,860px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#F6F1E7;color:#3E382E;font-family:'Zen Maru Gothic',sans-serif">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:62px 20px 6px">
+            <div style="display:flex;flex-direction:column;gap:4.5px;width:20px"><div style="height:2px;background:#3E382E;border-radius:2px"></div><div style="height:2px;background:#3E382E;border-radius:2px"></div><div style="height:2px;background:#3E382E;border-radius:2px"></div></div>
+            <div style="font-size:21px;font-weight:900;letter-spacing:4px;color:#214F36">まわコレ</div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E382E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 a6 6 0 0 1 12 0 c0 5 2 6 2 7 H4 c0 -1 2 -2 2 -7 Z"></path><path d="M10 20 a2.4 2.4 0 0 0 4 0"></path></svg>
+          </div>
+          <div style="display:flex;gap:26px;padding:8px 22px 0;border-bottom:1.5px solid #E3DACB">
+            <div style="font-size:14px;font-weight:700;color:#214F36;border-bottom:3px solid #214F36;padding-bottom:8px">コレクション</div>
+            <div style="font-size:14px;font-weight:500;color:#9A8F7C;padding-bottom:8px">シリーズ</div>
+            <div style="font-size:14px;font-weight:500;color:#9A8F7C;padding-bottom:8px">お気に入り</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px 10px">
+            <div style="display:flex;align-items:center;gap:7px;border:1.5px solid #214F36;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;color:#214F36;background:#FFFDF7"><svg width="14" height="14" viewBox="0 0 40 40"><use href="#fig-capo" xlink:href="#fig-capo"></use></svg>カプセルトイ</div>
+            <div style="display:flex;align-items:baseline;gap:7px"><div style="font-size:11.5px;color:#9A8F7C;font-weight:700">合計アイテム</div><div style="font-size:24px;font-weight:900;color:#3E382E">128</div></div>
+          </div>
+          <div style="flex:1;position:relative;margin:0 16px;background:#FBF7EE;border:1.5px solid #E3DACB;border-radius:22px;box-shadow:inset 0 3px 10px rgba(150,130,90,0.12);overflow:hidden">
+            <div style="position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;background:#FFFDF7;border:1px solid #E3DACB;border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:700;color:#9A8F7C;z-index:2">かたむけると ころがるよ</div>
+            <div style="position:absolute;inset:0;transform:{{ pileTransform }};transform-origin:50% 100%">
+              <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+                <svg width="{{ f.w }}" height="{{ f.w }}" viewBox="0 0 40 40" style="position:absolute;left:{{ f.l }};top:{{ f.t }};transform:rotate({{ f.r }}deg)"><use href="{{ f.u }}" xlink:href="{{ f.u }}"></use></svg>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 30px 12px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:46px;height:46px;border-radius:16px;background:#FFFDF7;border:1.5px solid #E3DACB;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3E382E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 17 L9 13 L14 17 L17 14 L20 17"></path></svg></div>
+              <div style="font-size:10.5px;font-weight:700;color:#7C7260">アルバム</div>
+            </div>
+            <div style="width:70px;height:70px;border-radius:999px;background:#E86622;box-shadow:0 6px 14px rgba(232,102,34,0.4),inset 0 -3px 0 rgba(0,0,0,0.12);display:flex;align-items:center;justify-content:center;border:4px solid #FFFDF7"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFDF7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 h3 l2 -2.5 h6 L17 8 h3 v11 H4 Z"></path><circle cx="12" cy="13" r="3.4"></circle></svg></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:46px;height:46px;border-radius:16px;background:#FFFDF7;border:1.5px solid #E3DACB;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3E382E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="13" height="11" rx="2.5"></rect><path d="M3 15 V5 a1.5 1.5 0 0 1 1.5 -1.5 H15"></path></svg></div>
+              <div style="font-size:10.5px;font-weight:700;color:#7C7260">れんしゃ</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;background:#FFFDF7;border-top:1.5px solid #E3DACB;padding:8px 10px 32px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:#214F36;border-radius:999px;padding:4px 15px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F6F1E7" stroke-width="1.8"><circle cx="12" cy="12" r="8"></circle><path d="M4 12 h16" stroke-linecap="round"></path></svg></div><div style="font-size:9.5px;font-weight:700;color:#214F36">集める</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9A8F7C" stroke-width="1.8" stroke-linecap="round"><path d="M4 9 h16 M4 16 h16"></path><circle cx="9" cy="6.5" r="1.7"></circle><circle cx="15" cy="13.5" r="1.7"></circle></svg><div style="font-size:9.5px;font-weight:500;color:#9A8F7C">棚</div></div>
+            <div style="display:flex;justify-content:center"><div style="width:44px;height:44px;border-radius:999px;background:#E86622;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(232,102,34,0.35);margin-top:-16px;border:3px solid #F6F1E7"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF7" stroke-width="2.2" stroke-linecap="round"><path d="M12 5 v14 M5 12 h14"></path></svg></div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9A8F7C" stroke-width="1.8"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="14" width="16" height="7" rx="2"></rect></svg><div style="font-size:9.5px;font-weight:500;color:#9A8F7C">タイムライン</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9A8F7C" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20 a7 7 0 0 1 14 0"></path></svg><div style="font-size:9.5px;font-weight:500;color:#9A8F7C">マイページ</div></div>
+          </div>
+        </div>
+      </x-import>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFDF7;border:1.5px solid #E3DACB;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#5C543F">生成り×深緑×テラコッタ。罫線・丸ゴシックで「雑貨屋の棚」の空気。UIは静かにして写真（フィギュア）を主役に。ロゴのカラーとそのまま一致。</div>
+      </sc-if>
+    </div>
+
+    <div id="1b" style="display:flex;flex-direction:column;gap:14px;width:420px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:30px;height:30px;border-radius:9px;background:#2456E6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">1b</div>
+        <div style="font-size:16px;font-weight:700">ポップ×メタリック路線（PRD 13.1）</div>
+      </div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="420px,860px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#E9EDF4;color:#17233B;font-family:'M PLUS Rounded 1c',sans-serif">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:62px 20px 8px;background:linear-gradient(180deg,#FFFFFF,#DDE4EE);border-bottom:1px solid #C9D2E0">
+            <div style="display:flex;flex-direction:column;gap:4.5px;width:20px"><div style="height:2.2px;background:#17233B;border-radius:2px"></div><div style="height:2.2px;background:#17233B;border-radius:2px"></div><div style="height:2.2px;background:#17233B;border-radius:2px"></div></div>
+            <div style="font-size:21px;font-weight:800;letter-spacing:3px;color:#17233B;text-shadow:0 1px 0 #fff">まわコレ</div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17233B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 a6 6 0 0 1 12 0 c0 5 2 6 2 7 H4 c0 -1 2 -2 2 -7 Z"></path><path d="M10 20 a2.4 2.4 0 0 0 4 0"></path></svg>
+          </div>
+          <div style="display:flex;gap:6px;padding:10px 16px 0">
+            <div style="flex:1;text-align:center;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(180deg,#4E7BFF,#2456E6);border-radius:999px;padding:7px 0;box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.5),0 2px 5px rgba(36,86,230,0.3)">コレクション</div>
+            <div style="flex:1;text-align:center;font-size:13px;font-weight:700;background:linear-gradient(180deg,#FFFFFF,#DFE5EF);border-radius:999px;padding:7px 0;border:1px solid #C9D2E0;color:#5B6880">シリーズ</div>
+            <div style="flex:1;text-align:center;font-size:13px;font-weight:700;background:linear-gradient(180deg,#FFFFFF,#DFE5EF);border-radius:999px;padding:7px 0;border:1px solid #C9D2E0;color:#5B6880">お気に入り</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px 10px">
+            <div style="display:flex;align-items:center;gap:7px;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:800;color:#17233B;background:linear-gradient(180deg,#FFFFFF,#E3E9F2);border:1px solid #C9D2E0;box-shadow:0 1px 3px rgba(23,35,59,0.12)"><svg width="14" height="14" viewBox="0 0 40 40"><use href="#fig-capo" xlink:href="#fig-capo"></use></svg>カプセルトイ</div>
+            <div style="display:flex;align-items:baseline;gap:7px"><div style="font-size:11.5px;color:#7C87A0;font-weight:700">合計アイテム</div><div style="font-size:24px;font-weight:800;color:#2456E6">128</div></div>
+          </div>
+          <div style="flex:1;position:relative;margin:0 14px;background:linear-gradient(180deg,#F8FAFD,#E2E8F2);border-radius:24px;border:1px solid #C9D2E0;box-shadow:inset 0 0 0 5px rgba(255,255,255,0.7),inset 0 0 0 6px #B7C2D4,0 4px 10px rgba(23,35,59,0.08);overflow:hidden">
+            <div style="position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#FFFFFF,#E3E9F2);border:1px solid #C9D2E0;border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:800;color:#2456E6;z-index:2">TILT! ジャラっところがる</div>
+            <div style="position:absolute;inset:0;transform:{{ pileTransform }};transform-origin:50% 100%">
+              <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+                <svg width="{{ f.w }}" height="{{ f.w }}" viewBox="0 0 40 40" style="position:absolute;left:{{ f.l }};top:{{ f.t }};transform:rotate({{ f.r }}deg)"><use href="{{ f.u }}" xlink:href="{{ f.u }}"></use></svg>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 30px 12px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:46px;height:46px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#DFE5EF);border:1px solid #C9D2E0;box-shadow:0 2px 5px rgba(23,35,59,0.12);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17233B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 17 L9 13 L14 17 L17 14 L20 17"></path></svg></div>
+              <div style="font-size:10.5px;font-weight:800;color:#5B6880">アルバム</div>
+            </div>
+            <div style="width:70px;height:70px;border-radius:999px;background:linear-gradient(180deg,#FF7A6B,#F5372B 55%,#D91E12);box-shadow:0 6px 16px rgba(245,55,43,0.45),inset 0 2px 3px rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;border:4px solid #fff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 h3 l2 -2.5 h6 L17 8 h3 v11 H4 Z"></path><circle cx="12" cy="13" r="3.4"></circle></svg></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:46px;height:46px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#DFE5EF);border:1px solid #C9D2E0;box-shadow:0 2px 5px rgba(23,35,59,0.12);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17233B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="13" height="11" rx="2.5"></rect><path d="M3 15 V5 a1.5 1.5 0 0 1 1.5 -1.5 H15"></path></svg></div>
+              <div style="font-size:10.5px;font-weight:800;color:#5B6880">れんしゃ</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;background:linear-gradient(180deg,#FFFFFF,#D8DFEA);border-top:1px solid #C9D2E0;padding:8px 10px 32px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:linear-gradient(180deg,#4E7BFF,#2456E6);border-radius:999px;padding:4px 15px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.5)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><circle cx="12" cy="12" r="8"></circle><path d="M4 12 h16" stroke-linecap="round"></path></svg></div><div style="font-size:9.5px;font-weight:800;color:#2456E6">集める</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#7C87A0" stroke-width="1.8" stroke-linecap="round"><path d="M4 9 h16 M4 16 h16"></path><circle cx="9" cy="6.5" r="1.7"></circle><circle cx="15" cy="13.5" r="1.7"></circle></svg><div style="font-size:9.5px;font-weight:700;color:#7C87A0">棚</div></div>
+            <div style="display:flex;justify-content:center"><div style="width:44px;height:44px;border-radius:999px;background:linear-gradient(180deg,#FF7A6B,#F5372B 55%,#D91E12);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(245,55,43,0.4),inset 0 2px 3px rgba(255,255,255,0.55);margin-top:-16px;border:3px solid #E9EDF4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><path d="M12 5 v14 M5 12 h14"></path></svg></div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#7C87A0" stroke-width="1.8"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="14" width="16" height="7" rx="2"></rect></svg><div style="font-size:9.5px;font-weight:700;color:#7C87A0">タイムライン</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#7C87A0" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20 a7 7 0 0 1 14 0"></path></svg><div style="font-size:9.5px;font-weight:700;color:#7C87A0">マイページ</div></div>
+          </div>
+        </div>
+      </x-import>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFFFF;border:1px solid #C9D2E0;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#44506B">PRD 13.1の「カプセルの半透明感×原色×筐体メタリック」。クローム質感のバー、グロッシーなピル・FAB。Y2Kゲーム機の玩具っぽさ。</div>
+      </sc-if>
+    </div>
+
+    <div id="1c" style="display:flex;flex-direction:column;gap:14px;width:420px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:30px;height:30px;border-radius:9px;background:#E8501F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">1c</div>
+        <div style="font-size:16px;font-weight:700">折衷：クリーム×ポップアクセント</div>
+      </div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="420px,860px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#F7F1E4;color:#35322B;font-family:'Zen Maru Gothic',sans-serif">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:62px 20px 6px">
+            <div style="display:flex;flex-direction:column;gap:4.5px;width:20px"><div style="height:2.2px;background:#35322B;border-radius:2px"></div><div style="height:2.2px;background:#35322B;border-radius:2px"></div><div style="height:2.2px;background:#35322B;border-radius:2px"></div></div>
+            <div style="font-size:21px;font-weight:900;letter-spacing:4px;color:#35322B">まわコレ<span style="color:#E8501F">。</span></div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35322B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 a6 6 0 0 1 12 0 c0 5 2 6 2 7 H4 c0 -1 2 -2 2 -7 Z"></path><path d="M10 20 a2.4 2.4 0 0 0 4 0"></path></svg>
+          </div>
+          <div style="display:flex;gap:5px;background:#EDE4D0;border-radius:999px;margin:8px 16px 0;padding:4px">
+            <div style="flex:1;text-align:center;font-size:13px;font-weight:700;color:#35322B;background:#FFFEF9;border-radius:999px;padding:6px 0;box-shadow:0 1px 3px rgba(80,60,20,0.15)">コレクション</div>
+            <div style="flex:1;text-align:center;font-size:13px;font-weight:500;color:#9C9074;padding:6px 0">シリーズ</div>
+            <div style="flex:1;text-align:center;font-size:13px;font-weight:500;color:#9C9074;padding:6px 0">お気に入り</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px 10px">
+            <div style="display:flex;align-items:center;gap:7px;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;color:#FFFEF9;background:#1E7A4B"><svg width="14" height="14" viewBox="0 0 40 40"><use href="#fig-capo" xlink:href="#fig-capo"></use></svg>カプセルトイ</div>
+            <div style="display:flex;align-items:baseline;gap:7px"><div style="font-size:11.5px;color:#9C9074;font-weight:700">合計アイテム</div><div style="font-size:24px;font-weight:900;color:#E8501F">128</div></div>
+          </div>
+          <div style="flex:1;position:relative;margin:0 16px;background:#FFFEF9;border:2px solid #35322B;border-radius:24px;box-shadow:4px 4px 0 rgba(53,50,43,0.14);overflow:hidden">
+            <div style="position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;background:#FBE7A3;border:1.5px solid #35322B;border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:700;color:#35322B;z-index:2">かたむけてジャラ！</div>
+            <div style="position:absolute;inset:0;transform:{{ pileTransform }};transform-origin:50% 100%">
+              <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+                <svg width="{{ f.w }}" height="{{ f.w }}" viewBox="0 0 40 40" style="position:absolute;left:{{ f.l }};top:{{ f.t }};transform:rotate({{ f.r }}deg)"><use href="{{ f.u }}" xlink:href="{{ f.u }}"></use></svg>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 30px 12px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:46px;height:46px;border-radius:16px;background:#FFFEF9;border:2px solid #35322B;box-shadow:2.5px 2.5px 0 rgba(53,50,43,0.14);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#35322B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 17 L9 13 L14 17 L17 14 L20 17"></path></svg></div>
+              <div style="font-size:10.5px;font-weight:700;color:#6E6650">アルバム</div>
+            </div>
+            <div style="width:70px;height:70px;border-radius:999px;background:linear-gradient(180deg,#FF7A45,#E8501F 60%);box-shadow:0 6px 0 #B93C12,0 10px 16px rgba(232,80,31,0.3);display:flex;align-items:center;justify-content:center;border:3px solid #35322B"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFEF9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 h3 l2 -2.5 h6 L17 8 h3 v11 H4 Z"></path><circle cx="12" cy="13" r="3.4"></circle></svg></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:46px;height:46px;border-radius:16px;background:#FFFEF9;border:2px solid #35322B;box-shadow:2.5px 2.5px 0 rgba(53,50,43,0.14);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#35322B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="13" height="11" rx="2.5"></rect><path d="M3 15 V5 a1.5 1.5 0 0 1 1.5 -1.5 H15"></path></svg></div>
+              <div style="font-size:10.5px;font-weight:700;color:#6E6650">れんしゃ</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;background:#FFFEF9;border-top:2px solid #35322B;padding:8px 10px 32px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:#1E7A4B;border-radius:999px;padding:4px 15px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFEF9" stroke-width="1.8"><circle cx="12" cy="12" r="8"></circle><path d="M4 12 h16" stroke-linecap="round"></path></svg></div><div style="font-size:9.5px;font-weight:700;color:#1E7A4B">集める</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9C9074" stroke-width="1.8" stroke-linecap="round"><path d="M4 9 h16 M4 16 h16"></path><circle cx="9" cy="6.5" r="1.7"></circle><circle cx="15" cy="13.5" r="1.7"></circle></svg><div style="font-size:9.5px;font-weight:500;color:#9C9074">棚</div></div>
+            <div style="display:flex;justify-content:center"><div style="width:44px;height:44px;border-radius:999px;background:linear-gradient(180deg,#FF7A45,#E8501F 60%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #B93C12;margin-top:-16px;border:2.5px solid #35322B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFEF9" stroke-width="2.2" stroke-linecap="round"><path d="M12 5 v14 M5 12 h14"></path></svg></div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9C9074" stroke-width="1.8"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="14" width="16" height="7" rx="2"></rect></svg><div style="font-size:9.5px;font-weight:500;color:#9C9074">タイムライン</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9C9074" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20 a7 7 0 0 1 14 0"></path></svg><div style="font-size:9.5px;font-weight:500;color:#9C9074">マイページ</div></div>
+          </div>
+        </div>
+      </x-import>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFEF9;border:2px solid #35322B;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#5C543F;box-shadow:3px 3px 0 rgba(53,50,43,0.12)">折衷案。クリーム地の温かさに、太めのインク線と彩度高めのオレンジ／緑で「おもちゃ屋のポップさ」を足した路線。押し込みFAB（下影オフセット）で物理的な手触り。</div>
+      </sc-if>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;tilt&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0,&quot;min&quot;:-12,&quot;max&quot;:12,&quot;step&quot;:1,&quot;unit&quot;:&quot;deg&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;デモ&quot;},&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;表示&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.tilt ?? 0;
+    const F = "#fig-";
+    const figs = [
+      {u:F+"cat",  l:"1%",  t:"78%", r:-8, w:58},
+      {u:F+"bear", l:"16%", t:"76%", r:5,  w:60},
+      {u:F+"ghost",l:"32%", t:"78%", r:-4, w:56},
+      {u:F+"dino", l:"48%", t:"75%", r:7,  w:62},
+      {u:F+"bird", l:"65%", t:"78%", r:-6, w:56},
+      {u:F+"frog", l:"81%", t:"77%", r:9,  w:58},
+      {u:F+"capo", l:"6%",  t:"60%", r:-14,w:54},
+      {u:F+"cup",  l:"22%", t:"61%", r:6,  w:52},
+      {u:F+"mush", l:"38%", t:"58%", r:-7, w:56},
+      {u:F+"house",l:"55%", t:"60%", r:5,  w:54},
+      {u:F+"capg", l:"72%", t:"59%", r:12, w:54},
+      {u:F+"flower",l:"28%",t:"43%", r:-5, w:50},
+      {u:F+"tree", l:"48%", t:"41%", r:4,  w:52},
+      {u:F+"capo", l:"66%", t:"44%", r:-18,w:44}
+    ];
+    return {
+      figs,
+      pileTransform: "rotate(" + t + "deg)",
+      showNotes: this.props.showNotes ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

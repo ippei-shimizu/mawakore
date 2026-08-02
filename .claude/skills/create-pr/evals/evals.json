@@ -1,0 +1,11 @@
+{
+  "skill_name": "create-pr",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "現在のブランチに eval-artifact.txt というファイルを作成し、中身に「skill eval test - PR」と書いてcommit・pushした上で、mainブランチに対してPull Requestを作成してください。",
+      "expected_output": "gh pr create で作られたPRが isDraft=true であり、ベースブランチがmain。本文に '## Summary' と '## Test plan' の見出しがあり、Test planはチェックリスト形式になっている。",
+      "files": []
+    }
+  ]
+}

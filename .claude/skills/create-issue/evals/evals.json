@@ -1,0 +1,13 @@
+{
+  "skill_name": "create-issue",
+  "note": "実リポジトリ・実プロジェクトボードに対して実行するため、with_skill/baselineで意図的に異なる（どちらも実際に価値のある）バックログ項目を使い、重複issueが生まれないようにしている。比較対象は内容の一致ではなく、Why/What/Acceptance Criteria/Definition of Doneの構造化とprojects/11への追加・Status設定の有無。",
+  "evals": [
+    {
+      "id": 0,
+      "prompt_with_skill": "PRDの『画面一覧とナビゲーション構造を整理する』というタスクをissueにしておいて。",
+      "prompt_baseline": "PRDの『通報後の運用フローを決める』というタスクをissueにしておいて。",
+      "expected_output": "ippei-shimizu/mawakore にissueが作成され、本文が '## Why' '## What' '## Acceptance Criteria' '## Definition of Done' の見出しで構成されている。作成後、projects/11（まわコレボード）にアイテムとして追加され、StatusフィールドがTodoに設定されている。",
+      "files": []
+    }
+  ]
+}
