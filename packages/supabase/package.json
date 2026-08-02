@@ -1,0 +1,11 @@
+{
+  "name": "@mawakore/supabase",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "supabase start",
+    "stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "gen:types": "supabase gen types typescript --local > ../shared/src/database.types.ts"
+  }
+}

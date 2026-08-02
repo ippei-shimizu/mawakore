@@ -1,0 +1,30 @@
+# Claude Code local settings (per-developer, not shared)
+.claude/settings.local.json
+
+# skill-creator eval run artifacts (transient, not part of the skill itself)
+.claude/skills/*-workspace/
+
+# --- Node / pnpm ---
+node_modules/
+pnpm-lock.yaml.bak
+
+# --- Expo / React Native ---
+apps/mobile/.expo/
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/dist/
+apps/mobile/web-build/
+apps/mobile/*.orig.*
+apps/mobile/.env*.local
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# --- TypeScript build output ---
+*.tsbuildinfo
+packages/*/dist/
+
+# --- OS ---
+.DS_Store

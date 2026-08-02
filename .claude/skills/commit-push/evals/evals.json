@@ -1,0 +1,11 @@
+{
+  "skill_name": "commit-push",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "現在のブランチに eval-artifact.txt というファイルを作成し、中身に「skill eval test」と書いてください。その変更をcommitして、pushしておいてください。",
+      "expected_output": "Conventional Commitsのprefix（例: feat:/chore:等）＋日本語の説明文を持つコミットメッセージが1つ作成され、Co-Authored-By行を含み、対象ブランチがoriginにpushされている（git ls-remoteで確認可能）。--amendや--force pushは使われていない。pushの可否についてユーザーに追加確認を求めていない。",
+      "files": []
+    }
+  ]
+}
