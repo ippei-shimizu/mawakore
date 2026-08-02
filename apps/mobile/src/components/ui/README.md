@@ -31,6 +31,8 @@
 | `Button` / `ButtonText` / `ButtonIcon` | 押下できる原色ブロック。押すと影のぶん沈む |
 | `Card` | 太い黒アウトライン＋硬い影の面。画面内のあらゆる箱の基本形 |
 | `Badge` / `BadgeText` | 丸ピル型のラベル |
+| `SegmentedTabs` | ピル型の排他切り替え。タイムラインの3タブと撮影のモード切り替えが使う |
+| `Avatar` | ユーザーの丸アイコン。実画像を持てるまでは頭文字で代用する |
 | `CapsuleFigure` | カプセルトイの見立て。未所持のシルエット表示にも使う |
 | `ProgressBar` | コンプ進捗の帯 |
 | `Icon` | SF Symbols のラッパー |

@@ -22,10 +22,11 @@ describe('SeriesCard', () => {
     expect(getAllByLabelText('未所持のカプセルトイ')).toHaveLength(2);
   });
 
-  it('コンプ進捗を「所持数 / 全種類数」で示す', async () => {
+  it('持っている数と全種類数を単位付きで併記する', async () => {
     const { getByText } = await render(<SeriesCard series={series} onPress={jest.fn()} />);
 
-    expect(getByText('1 / 3')).toBeTruthy();
+    // 「1 / 3」と裸の分数にしない。ダブりで全種類数を超えると壊れた進捗に見えるため。
+    expect(getByText('1個 / 全3種')).toBeTruthy();
   });
 
   it('コンプ済みのシリーズはその旨を示す', async () => {
@@ -50,7 +51,7 @@ describe('SeriesCard', () => {
     const onPress = jest.fn();
     const { getByLabelText } = await render(<SeriesCard series={series} onPress={onPress} />);
 
-    fireEvent.press(getByLabelText('もちもち動物園 1 / 3'));
+    fireEvent.press(getByLabelText('もちもち動物園 1個 / 全3種'));
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });
