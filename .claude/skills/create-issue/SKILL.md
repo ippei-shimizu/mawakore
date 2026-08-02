@@ -34,11 +34,12 @@ Acceptance CriteriaとDefinition of Doneは似ているが役割が違う: 前�
 
 2. **ラベルを検討する。** 既存ラベル（`bug`, `documentation`, `duplicate`, `enhancement`, `good first issue`, `help wanted`, `invalid`, `question`, `wontfix`）から内容に合うものがあれば付ける。無理に当てはめる必要はなく、該当がなければ付けない。
 
-3. **issueを作成する。** HEREDOCで本文を渡し、作成されたissueのURLを控える:
+3. **issueを作成する。** HEREDOCで本文を渡し、**assigneeは常に `ippei-shimizu`** にし、作成されたissueのURLを控える:
 
    ```bash
    gh issue create --repo ippei-shimizu/mawakore \
      --title "<タイトル>" \
+     --assignee ippei-shimizu \
      --label "<label>" \
      --body "$(cat <<'EOF'
    ## Why
@@ -87,6 +88,7 @@ Acceptance CriteriaとDefinition of Doneは似ているが役割が違う: 前�
 
 ## やらないこと
 
+- assignee（`ippei-shimizu`）を付け忘れない
 - issueを作っただけでプロジェクトボードへの追加を省略しない（手順4・5は必須）
 - Statusを推測で `In Progress` や `Done` にしない。特に指示がなければ常に `Todo`
 - 内容が曖昧なまま見出しだけ埋めた空疎なissueを作らない。Why/Whatが会話から本当に組み立てられない場合は、作成前にユーザーに確認する

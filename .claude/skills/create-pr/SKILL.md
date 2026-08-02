@@ -34,10 +34,10 @@ description: Open a Draft pull request on ippei-shimizu/mawakore for the current
    - 概要はこのブランチに含まれる**すべてのコミット**を俯瞰して書く（最後のコミットだけを見て書かない）
    - テスト計画は実際に検証可能な項目にする。ビルドが通る／テストが通る、といった一般論ではなく、この変更固有の確認事項を書く。既存のテストコマンドがリポジトリに存在しない場合は、手動確認の手順を書く
 
-4. **PRを作成する。** 本文はHEREDOCで渡し、必ず `--draft` を付ける:
+4. **PRを作成する。** 本文はHEREDOCで渡し、必ず `--draft` を付け、**assigneeは常に `ippei-shimizu`** にする:
 
    ```bash
-   gh pr create --draft --base main --title "<日本語のタイトル>" --body "$(cat <<'EOF'
+   gh pr create --draft --base main --assignee ippei-shimizu --title "<日本語のタイトル>" --body "$(cat <<'EOF'
    ## 概要
    - ...
 
@@ -52,5 +52,5 @@ description: Open a Draft pull request on ippei-shimizu/mawakore for the current
 ## やらないこと
 
 - `--draft` を外して最初からready-for-reviewにしない（明示的に頼まれた場合を除く）
-- レビュワーやラベルを推測で付けない（指定があれば従う）
+- assignee（`ippei-shimizu`）を付け忘れない。レビュワーやラベルは推測で付けない（指定があれば従う）
 - force pushが必要になるような状況（履歴の書き換え）が発生したら、それは別問題としてユーザーに報告し、勝手に解決しようとしない
