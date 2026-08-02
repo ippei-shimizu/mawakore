@@ -4,10 +4,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button, ButtonText, Card, List, Screen, ScreenHeader, Text, goBack } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { CURRENT_PLAN } from '@/features/billing/plan-state';
 
 import { ThemeRow } from './components/theme-row';
 import {
-  CurrentPlan,
   DefaultThemeId,
   Themes,
   isThemeUnlocked,
@@ -30,7 +30,7 @@ import {
  */
 export function ThemesScreen() {
   const [selectedId, setSelectedId] = useState<ThemeId>(DefaultThemeId);
-  const locked = lockedThemeCount(CurrentPlan);
+  const locked = lockedThemeCount(CURRENT_PLAN);
 
   return (
     <Screen edges={['top', 'bottom']}>
@@ -42,7 +42,7 @@ export function ThemesScreen() {
         ListHeaderComponent={<ThemesNotice />}
         ListFooterComponent={locked > 0 ? <UnlockNotice lockedCount={locked} /> : null}
         renderItem={({ item: theme }) => {
-          const unlocked = isThemeUnlocked(theme, CurrentPlan);
+          const unlocked = isThemeUnlocked(theme, CURRENT_PLAN);
 
           return (
             <ThemeRow

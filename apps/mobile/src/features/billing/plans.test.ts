@@ -7,7 +7,6 @@ import {
   YEARLY_DISCOUNT_PERCENT,
   YEARLY_MONTHLY_EQUIVALENT_YEN,
   YEARLY_SAVING_YEN,
-  formatYen,
 } from './plans';
 
 describe('価格（PRD §11）', () => {
@@ -35,12 +34,6 @@ describe('価格（PRD §11）', () => {
 
   it('価格アンカーの単価帯もこのファイルの定数から作る（MRD §9.4.1）', () => {
     expect(PRICE_ANCHOR_NOTE).toContain('カプセルトイは1回¥300〜¥500');
-  });
-
-  it('4桁以上は3桁区切りで表示する', () => {
-    expect(formatYen(300)).toBe('¥300');
-    expect(formatYen(2900)).toBe('¥2,900');
-    expect(formatYen(12345)).toBe('¥12,345');
   });
 });
 

@@ -2,8 +2,9 @@
 
 機能ドメインに紐付かない基盤コード。
 
-| ファイル（予定） | 役割 |
+| ファイル | 役割 |
 |---|---|
+| `format.ts` | 金額・所持数などの表示整形（実装済み） |
 | `supabase.ts` | Supabaseクライアントの初期化 |
 | `r2.ts` | R2署名付きURLの取得（Edge Function経由。クライアント側で直接署名しない） |
 | `analytics.ts` | PostHog初期化 |
@@ -13,4 +14,4 @@
 
 各featureはこれらを直接importせず、必要なら各feature内の`api.ts`/`hooks/`経由で利用する。
 
-現時点では中身は空。
+`format.ts` 以外はまだ空。

@@ -3,7 +3,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, ButtonText, Card, Icon, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 
-import { formatYen, type CollectionStats } from '../types';
+import { formatYen } from '@/lib/format';
+
+import { type CollectionStats } from '../types';
 
 export type ProfileSummaryProps = {
   stats: CollectionStats;

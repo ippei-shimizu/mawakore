@@ -1,3 +1,5 @@
+import { CURRENT_PLAN, isPaidPlan } from '@/features/billing/plan-state';
+
 import type { AccountProfile } from './types';
 
 /**
@@ -15,6 +17,7 @@ export const mockAccount: AccountProfile = {
   accent: 'violet',
   followerCount: 86,
   followingCount: 42,
-  // 無料プランの見え方（PRD §11.2「詳細統計｜簡易のみ」）を既定にする。
-  isPaidPlan: false,
+  // プランの状態はbillingが所有する（`features/billing/plan-state`）。
+  // ここで独自に持つと、テーマの解放判定と食い違う。
+  isPaidPlan: isPaidPlan(CURRENT_PLAN),
 };

@@ -12,6 +12,8 @@
  * （`src/components/ui/README.md`「既知の制約: 着せ替えの実行時切り替えはまだできない」）。
  */
 
+import type { PlanTier } from '@/features/billing/plan-state';
+
 /**
  * テーマのプレビューに使う色。
  *
@@ -27,7 +29,11 @@
 export type ThemePreview = readonly [background: string, surface: string, accent: string];
 
 /** 無料で使えるのは標準テーマだけ（PRD §12.3, §11.2）。 */
-export type ThemePlan = 'free' | 'paid';
+/**
+ * プランの識別はbillingが所有する（`features/billing/plan-state`）。
+ * ここで別の型を定義すると、同じ状態が二重管理になる。
+ */
+export type ThemePlan = PlanTier;
 
 export type ThemeDefinition = {
   id: string;
@@ -105,11 +111,6 @@ export type ThemeId = (typeof Themes)[number]['id'];
 /** 未選択の状態が存在しないよう、初期値は無料で使える標準テーマ（PRD §12.3）。 */
 export const DefaultThemeId: ThemeId = 'standard';
 
-/**
- * いま利用中のプラン。RevenueCatとの連携（PRD §11）は別issueのため、
- * **まだどこにも接続していない固定値**。無料プランでの見え方を確かめるために `free` を置いている。
- */
-export const CurrentPlan: ThemePlan = 'free';
 
 /**
  * そのテーマを選べるか。無料プランは標準テーマのみで変更不可、有料は全テーマ解放（PRD §12.3）。

@@ -1,4 +1,6 @@
-import { CurrentPlan, DefaultThemeId, Themes, isThemeUnlocked, lockedThemeCount } from './themes';
+import { CURRENT_PLAN } from '@/features/billing/plan-state';
+
+import { DefaultThemeId, Themes, isThemeUnlocked, lockedThemeCount } from './themes';
 
 describe('着せ替えテーマのカタログ（PRD §12.3）', () => {
   it('無料で使えるのは標準テーマだけ', () => {
@@ -25,6 +27,6 @@ describe('着せ替えテーマのカタログ（PRD §12.3）', () => {
   });
 
   it('現在のプランは課金未接続のため無料固定', () => {
-    expect(CurrentPlan).toBe('free');
+    expect(CURRENT_PLAN).toBe('free');
   });
 });

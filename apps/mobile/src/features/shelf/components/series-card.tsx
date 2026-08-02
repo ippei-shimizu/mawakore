@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Badge, BadgeText, CapsuleFigure, Card, ProgressBar, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { formatOwnedOfTotal } from '@/lib/format';
 
 import { completionRatio, missingCount, type Series } from '../types';
 
@@ -20,7 +21,7 @@ export function SeriesCard({ series, onPress }: SeriesCardProps) {
   const owned = series.items.length;
   const ratio = completionRatio(series);
   const missing = missingCount(series);
-  const progressLabel = series.totalCount === null ? `${owned}個` : `${owned} / ${series.totalCount}`;
+  const progressLabel = formatOwnedOfTotal(owned, series.totalCount);
 
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={`${series.name} ${progressLabel}`} onPress={onPress}>

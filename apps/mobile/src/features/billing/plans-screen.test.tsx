@@ -29,8 +29,14 @@ describe('PlansScreen', () => {
   it('価格アンカーはカプセルトイ1回分で示す（商標にあたる語は使わない）', async () => {
     const { getByText, queryByText } = await render(<PlansScreen />);
 
-    expect(getByText('カプセルトイ1回分で、まるごと飾り放題')).toBeTruthy();
+    expect(getByText('カプセルトイ1回分で、棚もテーマも無制限に')).toBeTruthy();
     expect(queryByText(/ガチャ|ガシャ|GACHA/i)).toBeNull();
+  });
+
+  it('飾ること自体は無料のままだと明示する（PRD §11.2: コアループは有料化しない）', async () => {
+    const { getByText } = await render(<PlansScreen />);
+
+    expect(getByText('飾ること自体は、無料のままずっと無制限です')).toBeTruthy();
   });
 
   it('既定の選択は年額（MRD §9.4.2）', async () => {

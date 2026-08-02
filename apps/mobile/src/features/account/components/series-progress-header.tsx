@@ -4,7 +4,7 @@ import { Badge, BadgeText, Card, ProgressBar, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { completionRatio, missingCount, seriesInvestment, type Series } from '@/features/shelf/types';
 
-import { formatYen } from '../types';
+import { formatOwnedOfTotal, formatYen } from '@/lib/format';
 
 export type SeriesProgressHeaderProps = {
   series: Series;
@@ -16,6 +16,10 @@ export type SeriesProgressHeaderProps = {
  * **全種類数が未入力なら進捗バーを出さない。** 全種類数は「分かる人だけ」の任意入力で
  * （PRD §4）、分母が無いのに帯を描くと持っていない量を偽ることになる。
  * `features/shelf/components/series-card.tsx` も同じ判断をしている。
+ *
+ * 数の併記に単位を付けているのも同じ理由。アイテムは名前を持たない（PRD §2.3）ので
+ * 写真から種類数は判定できず、数えられるのは撮った枚数だけ。ダブりを2件として持つ以上
+ * （PRD §2.3）、持っている数は自己申告の全種類数を超えうる。
  */
 export function SeriesProgressHeader({ series }: SeriesProgressHeaderProps) {
   const owned = series.items.length;
@@ -27,7 +31,7 @@ export function SeriesProgressHeader({ series }: SeriesProgressHeaderProps) {
       <Card padding="lg" style={styles.card}>
         <View style={styles.head}>
           <Text variant="heading">進捗</Text>
-          <Text variant="heading">{series.totalCount === null ? `${owned}個` : `${owned} / ${series.totalCount}`}</Text>
+          <Text variant="heading">{formatOwnedOfTotal(owned, series.totalCount)}</Text>
         </View>
         {ratio === null ? (
           <Text variant="caption" color="inkSubtle">

@@ -4,7 +4,9 @@ import { router } from 'expo-router';
 import { mockShelves, mockUnsortedItems } from '@/features/shelf/mock-data';
 
 import { ProfileScreen } from './profile-screen';
-import { collectionStats, formatYen } from './types';
+import { formatYen } from '@/lib/format';
+
+import { collectionStats } from './types';
 
 jest.mock('expo-router', () => ({
   router: {

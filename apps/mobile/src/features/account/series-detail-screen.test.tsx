@@ -21,12 +21,14 @@ beforeEach(() => {
 });
 
 describe('SeriesDetailScreen', () => {
-  it('全種類数があるシリーズは進捗バーと「所持数 / 全種類数」を出す（PRD §4）', async () => {
+  it('進捗バーと、持っている数・全種類数の併記を出す（PRD §4）', async () => {
     mockSearchParams.id = 'series-mochi-zoo';
 
     const { getByLabelText, getByText } = await render(<SeriesDetailScreen />);
 
-    expect(getByText('7 / 8')).toBeTruthy();
+    // 「7 / 8」と裸の分数にしない。数えられるのは撮った枚数で、ダブりを含むと
+    // 全種類数を超えうる（PRD §2.3）ため、単位で意味を分ける。
+    expect(getByText('7個 / 全8種')).toBeTruthy();
     expect(getByLabelText('もちもち動物園のコンプ進捗')).toBeTruthy();
   });
 

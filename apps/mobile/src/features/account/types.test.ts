@@ -1,7 +1,7 @@
 import { mockShelves, mockUnsortedItems } from '@/features/shelf/mock-data';
 import type { CollectionItem, Shelf } from '@/features/shelf/types';
 
-import { collectionStats, formatYen } from './types';
+import { collectionStats } from './types';
 
 describe('collectionStats', () => {
   it('未分類も含めて積み上げの総数を数える（PRD §2.4）', () => {
@@ -70,14 +70,6 @@ describe('collectionStats', () => {
   });
 });
 
-describe('formatYen', () => {
-  it('3桁ごとに区切る', () => {
-    expect(formatYen(0)).toBe('¥0');
-    expect(formatYen(400)).toBe('¥400');
-    expect(formatYen(8700)).toBe('¥8,700');
-    expect(formatYen(1234567)).toBe('¥1,234,567');
-  });
-});
 
 function buildItems(seriesId: string, count: number): CollectionItem[] {
   return Array.from({ length: count }, (_, index) => ({

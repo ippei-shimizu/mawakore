@@ -24,5 +24,5 @@ settings/
 - **選んでも画面の色は変わらない。** `src/components/ui/` の各コンポーネントがトークンを
   `StyleSheet.create` に静的に焼き込んでいるため実行時に差し替えられない
   （`src/components/ui/README.md`「既知の制約」）。その解消は別issue
-- プランは `theme/themes.ts` の `CurrentPlan` に固定値で置いてある。RevenueCat連携（PRD §11）は別issue
+- プランの状態は `features/billing/plan-state.ts` が所有する。ここで独自に持たない（マイページの訴求とテーマの解放判定が食い違うため）。RevenueCat連携（PRD §11）は別issue
 - テーマのラインナップは PRD §12.4 の表に沿った暫定カタログ。初期リリースのテーマ数は PRD §12.6 で未確定

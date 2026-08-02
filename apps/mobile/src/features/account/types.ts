@@ -65,13 +65,3 @@ export function collectionStats(
     completedSeriesCount: allSeries.filter((series) => series.isCompleted).length,
   };
 }
-
-/**
- * 金額の表示。
- *
- * `toLocaleString` を使わないのは、Hermes の Intl 実装と Node（テスト環境）で
- * 結果が揃う保証が無いため。桁区切りだけなので自前で足りる。
- */
-export function formatYen(amount: number): string {
-  return `¥${Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
-}

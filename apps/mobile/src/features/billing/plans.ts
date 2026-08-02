@@ -9,6 +9,8 @@
  * より新しく確定した仕様であるPRDが正。
  */
 
+import { formatYen } from '@/lib/format';
+
 /** プランの識別子。RevenueCatの商品IDとは別物で、UI上の選択状態にだけ使う。 */
 export type BillingPlanId = 'yearly' | 'monthly';
 
@@ -33,14 +35,6 @@ export const YEARLY_SAVING_YEN = PLAN_PRICES_YEN.monthly * MONTHS_PER_YEAR - PLA
 export const YEARLY_DISCOUNT_PERCENT = Math.floor(
   (YEARLY_SAVING_YEN / (PLAN_PRICES_YEN.monthly * MONTHS_PER_YEAR)) * 100,
 );
-
-/**
- * 円表記。`Intl`（`toLocaleString`）を使うとHermesとテスト環境で桁区切りの有無が
- * ぶれるため、3桁区切りは自前で入れる。
- */
-export function formatYen(amount: number): string {
-  return `¥${Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
-}
 
 /**
  * 価格アンカーに使うカプセルトイ実物の単価帯（MRD §9.4.1「カプセルトイ1回＝300〜500円」）。

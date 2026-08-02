@@ -17,5 +17,6 @@ export { Icon, type IconName, type IconProps } from './icon';
 export { List } from './list';
 export { ProgressBar, type ProgressBarProps } from './progress-bar';
 export { Screen, type ScreenProps } from './screen';
+export { SegmentedTabs, type SegmentedTabItem, type SegmentedTabsProps } from './segmented-tabs';
 export { ScreenHeader, goBack, type ScreenHeaderProps } from './screen-header';
 export { Text, type TextProps } from './text';

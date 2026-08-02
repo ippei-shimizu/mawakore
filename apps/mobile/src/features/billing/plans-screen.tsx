@@ -53,11 +53,14 @@ export function PlansScreen() {
         ListHeaderComponent={
           <View style={styles.header}>
             <View style={styles.hero}>
+              {/* 「飾り放題」とは書かない。撮る・切り抜く・飾るは無料でも無制限で
+                  （PRD §11.2「コアループとSNS機能は有料化しない」）、有料の価値は
+                  棚の数・テーマ・広告のほうにある。同じ画面の切り分け表と矛盾させない。 */}
               <Text variant="display" align="center">
-                カプセルトイ1回分で、まるごと飾り放題
+                カプセルトイ1回分で、棚もテーマも無制限に
               </Text>
               <Text variant="body" color="inkMuted" align="center">
-                棚を無制限に・全テーマ解放・広告なし
+                飾ること自体は、無料のままずっと無制限です
               </Text>
               <Text variant="caption" color="inkSubtle" align="center">
                 {PRICE_ANCHOR_NOTE}
