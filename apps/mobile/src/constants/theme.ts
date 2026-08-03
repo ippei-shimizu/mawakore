@@ -1,6 +1,9 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * まわコレのデザイントークン。
+ *
+ * 参照元: mockups/まわコレ App.dc.html（「確定した方向性」棚一覧・棚詳細画面）。
+ * ネオブルータリズム: 生成りのクリーム背景、太い黒縁、オフセットハードシャドウ、原色アクセント。
+ * PRD §13の世界観（カプセルの半透明感・原色に近いポップな配色・玩具/ゲーム筐体系の質感）に沿う。
  */
 
 import '@/global.css';
@@ -9,45 +12,64 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    background: '#FBF8E8',
+    surface: '#FFFCF4',
+    surfaceRaised: '#FFF6E4',
+    ink: '#111111',
+    text: '#111111',
+    textSecondary: '#6B6455',
+    textMuted: '#8B8370',
+    accentOrange: '#FF6B4A',
+    accentYellow: '#FFD400',
+    accentGreen: '#7CD98A',
+    accentBlue: '#5DB0FF',
+    accentPurple: '#B9A8E8',
+    backgroundElement: '#FFFCF4',
+    backgroundSelected: '#EDE4D0',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    background: '#1E1B14',
+    surface: '#2A261C',
+    surfaceRaised: '#332E22',
+    ink: '#F3EFE3',
+    text: '#F3EFE3',
+    textSecondary: '#C9C2AE',
+    textMuted: '#9C9484',
+    accentOrange: '#FF8A6B',
+    accentYellow: '#FFDE4D',
+    accentGreen: '#8FE49E',
+    accentBlue: '#7CC3FF',
+    accentPurple: '#C9BCF0',
+    backgroundElement: '#2A261C',
+    backgroundSelected: '#3A3527',
   },
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+/**
+ * 'M PLUS Rounded 1c'（@expo-google-fonts/m-plus-rounded-1c）。
+ * app.jsonのexpo-fontプラグインでビルド時に埋め込み済み。フォント名はttf内蔵のPostScript名
+ * （ファイル名ではない）で、`fc-list`相当の内部name table確認で以下と判明している。
+ */
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+    medium: 'RoundedMplus1c-Medium',
+    bold: 'RoundedMplus1c-Bold',
+    extraBold: 'RoundedMplus1c-ExtraBold',
+    black: 'RoundedMplus1c-Black',
   },
   default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+    medium: 'RoundedMplus1c-Medium',
+    bold: 'RoundedMplus1c-Bold',
+    extraBold: 'RoundedMplus1c-ExtraBold',
+    black: 'RoundedMplus1c-Black',
   },
   web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
+    medium: "'M PLUS Rounded 1c', sans-serif",
+    bold: "'M PLUS Rounded 1c', sans-serif",
+    extraBold: "'M PLUS Rounded 1c', sans-serif",
+    black: "'M PLUS Rounded 1c', sans-serif",
   },
 });
 
@@ -59,6 +81,20 @@ export const Spacing = {
   four: 24,
   five: 32,
   six: 64,
+} as const;
+
+export const Radius = {
+  small: 10,
+  medium: 16,
+  large: 24,
+  pill: 999,
+} as const;
+
+/** オフセットハードシャドウ（ぼかしなし塗りつぶし影）のオフセット量。components/ui/card.tsx参照。 */
+export const ShadowOffset = {
+  sm: 2,
+  md: 3,
+  lg: 5,
 } as const;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
